@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Maison Elara · Fine Jewellery</title>
+<meta name="claude:search" content="A luxury fine-jewellery boutique website for a sample brand, Maison Elara, with a cinematic hero, filterable collection of rings, necklaces, earrings and bracelets, quick view, product detail pages, a working bag and wishlist. White, deep forest green and gold, with serif headlines and studio product photography. Similar to a high-end jeweller's online store or an editorial e-commerce template.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/hero.webp">
+<style>
+/* VOICE  quiet, assured, editorial — a jeweller's catalogue, not a shop window
+   IDEA   a printed maison lookbook that you can shop from: plates of studio photography, captions, air
+   PICTURE studio-lit renders of each piece on ivory sweeps; one candle-dark hero plate
+   COLOUR pure white ground, deep forest green for ink, bands and footer, polished gold accents
+   TYPE   Cormorant Garamond for display, Jost for everything you read or press
+   LAYOUT 1320px measure, generous bands, 4-up product plates, editorial split for the story */
+:root{color-scheme:light dark;
+--bg:light-dark(#FFFFFF,#0A1C14);--ivory:light-dark(#F2F6F3,#0F271C);--beige:light-dark(#E6EDE8,#163425);
+--ink:light-dark(#0E2A1E,#F4F1E8);--muted:light-dark(#56685D,#A7B8AD);--line:light-dark(rgba(14,42,30,.13),rgba(244,241,232,.15));
+--gold:light-dark(#A8812C,#D6B464);--goldl:#D4B26A;--char:#0E2A1E;--cream:#FBF8F1;
+--serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;--sans:"Jost",system-ui,-apple-system,"Segoe UI",sans-serif;
+--ease:cubic-bezier(.22,.61,.36,1);--out:cubic-bezier(.16,1,.3,1);--w:1320px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 16px/1.65 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+body.lock{overflow:hidden}
+[hidden]{display:none!important}img{display:block;max-width:100%}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(34px,4.4vw,54px)}
+.wrap{max-width:var(--w);margin:0 auto;padding:0 max(4vw,20px)}
+.band{padding:clamp(76px,10vw,140px) 0}
+.kick{font:400 12px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
+.lead{color:var(--muted);max-width:52ch}
+:focus-visible{outline:1.5px solid var(--gold);outline-offset:3px}
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 34px;font:400 12.5px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;background:var(--ink);color:var(--bg);overflow:hidden;isolation:isolate;transition:color .5s var(--ease),transform .15s}
+.btn::before{content:"";position:absolute;inset:0;background:var(--gold);transform:scaleX(0);transform-origin:right;transition:transform .6s var(--ease);z-index:-1}
+.btn:hover::before{transform:scaleX(1);transform-origin:left}.btn:hover{color:#fff}
+.btn:active{transform:scale(.97)}
+.btn.line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.btn.line:hover{box-shadow:inset 0 0 0 1px var(--gold)}
+.tl{position:relative;font:400 12.5px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;padding:8px 0;display:inline-flex;gap:10px;align-items:center}
+.tl::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;transform-origin:left;transition:transform .5s var(--ease)}
+.tl:hover::after{transform:scaleX(.35)}
+.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.rv{opacity:0;transform:translateY(28px);transition:opacity 1s var(--out),transform 1.1s var(--out);transition-delay:var(--d,0s)}.rv.in{opacity:1;transform:none}
+.sk{position:relative;background:var(--beige);overflow:hidden}
+.sk::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);transform:translateX(-100%);animation:sh 1.6s infinite}
+.sk.ok::after{display:none}.sk img{color:transparent}.sk img{opacity:0;transition:opacity .8s var(--ease),transform 1.2s var(--out)}.sk.ok img.m{opacity:1}
+@keyframes sh{to{transform:translateX(100%)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.6-4.6"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20Z"/></symbol>
+<symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 8h18M3 16h12"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-5-5 5 5-5 5"/></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="M20 12H4m5-5-5 5 5 5"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.8"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.8L12 3.5Z"/></symbol>
+<symbol id="i-gem" viewBox="0 0 24 24"><path d="M6.5 4h11L21 9l-9 11L3 9l3.5-5Z"/><path d="M3 9h18M9 4l3 16 3-16"/></symbol>
+<symbol id="i-truck" viewBox="0 0 24 24"><path d="M3 6h11v10H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.6"/><circle cx="17" cy="17.5" r="1.6"/></symbol>
+</svg>
+
+<!-- ============ LOADER ============ -->
+<style>
+#loader{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:var(--bg);transition:opacity .9s var(--ease),visibility .9s}
+#loader.done{opacity:0;visibility:hidden}
+.lmark{display:grid;justify-items:center;gap:18px}
+.lmark svg{width:64px;height:64px;fill:none;stroke:var(--gold);stroke-width:1;stroke-dasharray:120;stroke-dashoffset:120;animation:draw 1.6s var(--ease) forwards}
+.lmark b{font:400 22px/1 var(--serif);letter-spacing:.5em;padding-left:.5em;opacity:0;animation:fade 1s .5s var(--ease) forwards}
+.lmark i{display:block;width:120px;height:1px;background:var(--line);position:relative;overflow:hidden}
+.lmark i::after{content:"";position:absolute;inset:0;background:var(--gold);transform:scaleX(var(--p,0));transform-origin:left;transition:transform .3s}
+@keyframes draw{to{stroke-dashoffset:0}}@keyframes fade{to{opacity:1}}
+</style>
+<div id="loader" aria-hidden="true"><div class="lmark">
+<svg viewBox="0 0 64 64"><path d="M20 14h24l10 12-22 26L10 26l10-12Z"/><path d="M10 26h44M26 14l6 38 6-38"/></svg>
+<b>ELARA</b><i id="lbar"></i></div></div>
+
+<!-- ============ NAV ============ -->
+<style>
+#nav{position:fixed;top:0;left:0;right:0;z-index:40;color:var(--cream);transition:background .5s var(--ease),color .5s var(--ease),box-shadow .5s}
+#nav.solid,#nav.mopen{background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:var(--ink);box-shadow:0 1px 0 var(--line)}
+.nbar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:78px;transition:height .5s var(--ease)}
+#nav.solid .nbar{height:66px}#nav.mopen{color:var(--ink)}
+.nlinks{display:flex;gap:clamp(18px,2vw,30px);white-space:nowrap;list-style:none;margin:0;padding:0}
+.nlinks>li>a,.nlinks>li>button{position:relative;display:inline-flex;align-items:center;height:78px;font:400 12.5px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase}
+#nav.solid .nlinks>li>a,#nav.solid .nlinks>li>button{height:66px}
+.nlinks>li>a::after,.nlinks>li>button::after{content:"";position:absolute;left:0;right:0;bottom:24px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .5s var(--ease)}
+.nlinks>li:hover>a::after,.nlinks>li:hover>button::after,.nlinks>li.open>button::after{transform:scaleX(1);transform-origin:left}
+.logo{display:grid;justify-items:center;line-height:1}
+.logo b{font:500 26px/1 var(--serif);letter-spacing:.42em;padding-left:.42em}
+.logo small{font:400 9.5px/1 var(--sans);letter-spacing:.42em;padding-left:.42em;text-transform:uppercase;margin-top:6px;opacity:.75}
+.nicons{display:flex;justify-content:flex-end;gap:6px}
+.ib{position:relative;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;transition:transform .3s var(--ease),color .3s}
+.ib:hover{color:var(--goldl);transform:translateY(-1px)}#nav.solid .ib:hover{color:var(--gold)}
+.ib:active{transform:scale(.92)}
+.cnt{position:absolute;top:6px;right:4px;min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:var(--gold);color:#fff;font:500 10px/17px var(--sans);text-align:center;transform:scale(0);transition:transform .4s var(--out)}
+.cnt.on{transform:scale(1)}.cnt.bump{animation:bump .6s var(--out)}
+@keyframes bump{0%{transform:scale(1)}35%{transform:scale(1.55)}100%{transform:scale(1)}}
+.hamb{display:none}
+.mega{position:absolute;left:0;right:0;top:100%;background:var(--bg);color:var(--ink);box-shadow:0 1px 0 var(--line),0 30px 60px -30px rgba(30,20,10,.25);clip-path:inset(0 0 100% 0);opacity:0;visibility:hidden;transition:clip-path .7s var(--out),opacity .5s,visibility .7s}
+.has-mega.open .mega{clip-path:inset(0 0 0 0);opacity:1;visibility:visible}
+.mgrid{display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:56px;padding:44px 0 52px}
+.mgrid h4{margin:0 0 18px;font:400 11.5px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+.mgrid ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.mgrid li a{display:flex;justify-content:space-between;align-items:baseline;font:400 24px/1.5 var(--serif);transition:color .3s,padding .4s var(--ease)}
+.mgrid li a:hover{color:var(--gold);padding-left:8px}
+.mgrid li a span{font:300 12px var(--sans);color:var(--muted)}
+.mfeat{display:grid;grid-template-columns:150px 1fr;gap:22px;align-items:center;background:var(--ivory);padding:18px}
+.mfeat .sk{aspect-ratio:4/5}.mfeat img{width:100%;height:100%;object-fit:cover}
+.mfeat p{margin:6px 0 14px;color:var(--muted);font-size:14.5px}
+.mgrid>*{opacity:0;transform:translateY(12px);transition:opacity .6s var(--ease),transform .7s var(--out)}
+.has-mega.open .mgrid>*{opacity:1;transform:none}.has-mega.open .mgrid>:nth-child(2){transition-delay:.06s}.has-mega.open .mgrid>:nth-child(3){transition-delay:.12s}
+@media(max-width:1120px){.nlinks{gap:18px}.nlinks>li>a,.nlinks>li>button{letter-spacing:.12em;font-size:12px}}
+@media(max-width:960px){.nlinks{display:none}.hamb{display:grid}.nbar{grid-template-columns:auto 1fr auto}.logo{justify-self:center}.nicons{gap:0}.nicons .hw{display:none}}
+@media(max-width:420px){.logo b{font-size:21px}.ib{width:40px}}
+</style>
+<header id="nav">
+<div class="wrap nbar">
+ <div>
+  <button class="ib hamb" id="hamb" aria-label="Open menu"><svg class="ic"><use href="#i-menu"/></svg></button>
+  <ul class="nlinks">
+   <li><a href="#home">Home</a></li>
+   <li class="has-mega" id="megali"><button id="megabtn" aria-expanded="false" aria-controls="mega">Collections</button>
+    <div class="mega" id="mega"><div class="wrap mgrid">
+     <div><h4>Shop by category</h4><ul id="mcats"></ul></div>
+     <div><h4>The collections</h4><ul id="mcols"></ul></div>
+     <a class="mfeat" href="#p-lumiere-solitaire"><div class="sk"><img class="m" src="img/solitaire_a.webp" alt="Lumière Solitaire ring" loading="lazy" width="720" height="900"></div>
+      <div><span class="kick">The bridal edit</span><h3 style="font-size:30px;margin-top:10px">Lumière Solitaire</h3><p>One brilliant stone, six slender claws, a band drawn as fine as a line of ink.</p><span class="tl">Discover <svg class="ic" style="width:16px"><use href="#i-arrow"/></svg></span></div></a>
+    </div></div>
+   </li>
+   <li><a href="#new-arrivals">New Arrivals</a></li>
+   <li><a href="#about">About Us</a></li>
+   <li><a href="#contact">Contact</a></li>
+  </ul>
+ </div>
+ <a class="logo" href="#home" aria-label="Maison Elara home"><b>ELARA</b><small>Premium Jewellery</small></a>
+ <div class="nicons">
+  <button class="ib" data-open="search" aria-label="Search"><svg class="ic"><use href="#i-search"/></svg></button>
+  <button class="ib hw" data-open="wish" aria-label="Wishlist"><svg class="ic"><use href="#i-heart"/></svg><span class="cnt" id="wcnt">0</span></button>
+  <button class="ib" data-open="cart" aria-label="Shopping bag" id="bagbtn"><svg class="ic"><use href="#i-bag"/></svg><span class="cnt" id="ccnt">0</span></button>
+ </div>
+</div>
+</header>
+
+<!-- ============ OVERLAYS: mobile menu, search, drawers, modals ============ -->
+<style>
+#scrim{position:fixed;inset:0;z-index:50;background:rgba(6,26,17,.48);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);opacity:0;visibility:hidden;transition:opacity .5s var(--ease),visibility .5s}
+#scrim.on{opacity:1;visibility:visible}
+.pan{position:fixed;z-index:60;background:var(--bg);color:var(--ink);visibility:hidden;transition:transform .7s var(--out),opacity .5s var(--ease),visibility .7s;display:flex;flex-direction:column}
+.pan.on{visibility:visible}
+.drawer{top:0;right:0;bottom:0;width:min(440px,100%);transform:translateX(100%)}.drawer.on{transform:none}
+.drawer.left{left:0;right:auto;transform:translateX(-100%)}.drawer.left.on{transform:none}
+.phd{display:flex;align-items:center;justify-content:space-between;padding:22px 26px;border-bottom:1px solid var(--line)}
+.phd h3{font-size:28px}.phd h3 small{font:300 13px var(--sans);color:var(--muted);margin-left:8px;letter-spacing:.04em}
+.pbd{flex:1;overflow-y:auto;padding:8px 26px 26px;overscroll-behavior:contain}
+.pft{padding:22px 26px 26px;border-top:1px solid var(--line);display:grid;gap:14px}
+.ci{display:grid;grid-template-columns:88px 1fr;gap:18px;padding:20px 0;border-bottom:1px solid var(--line);animation:ci .6s var(--out) both}
+@keyframes ci{from{opacity:0;transform:translateX(20px)}}
+.ci .sk{aspect-ratio:4/5}.ci img{width:100%;height:100%;object-fit:cover}
+.ci h4{margin:0;font:400 20px/1.2 var(--serif)}.ci .vr{font-size:13px;color:var(--muted);margin:3px 0 10px}
+.ci .row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--line)}.qty button{width:36px;height:36px;display:grid;place-items:center}.qty button:hover{color:var(--gold)}.qty span{min-width:24px;text-align:center;font-size:14px}
+.rm{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);text-decoration:underline;text-underline-offset:4px;min-height:36px}.rm:hover{color:var(--ink)}
+.price{font:400 15px var(--sans);white-space:nowrap;letter-spacing:.02em}
+.sub{display:flex;justify-content:space-between;align-items:baseline}.sub b{font:400 26px var(--serif)}
+.note{font-size:13px;color:var(--muted);display:flex;gap:8px;align-items:center}
+.empty{text-align:center;padding:56px 10px 20px;display:grid;justify-items:center;gap:14px}
+.empty svg{width:120px;height:110px;fill:none;stroke:var(--gold);stroke-width:1}
+.empty h4{margin:6px 0 0;font:400 30px/1.1 var(--serif)}.empty p{margin:0 0 10px;color:var(--muted);max-width:30ch}
+.modal{left:50%;top:50%;width:min(1000px,calc(100% - 32px));max-height:calc(100dvh - 48px);transform:translate(-50%,-46%) scale(.98);opacity:0;overflow:hidden}
+.modal.on{transform:translate(-50%,-50%);opacity:1}
+.modal.sm{width:min(640px,calc(100% - 32px))}
+.xb{position:absolute;top:14px;right:14px;z-index:3;background:var(--bg)}
+.mbody{overflow-y:auto;padding:44px clamp(22px,5vw,56px)}
+.mbody h3{font-size:clamp(30px,4vw,42px);margin-bottom:16px}.mbody h4{font:400 22px var(--serif);margin:26px 0 6px}.mbody p,.mbody li{color:var(--muted)}
+.mbody table{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px}.mbody td,.mbody th{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;font-weight:400}.mbody th{color:var(--muted);font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.qv{display:grid;grid-template-columns:1fr 1fr;max-height:inherit}
+.qv .sk{aspect-ratio:4/5;height:100%}.qv .sk img{width:100%;height:100%;object-fit:cover}
+.qv .info{padding:48px 44px;overflow-y:auto}
+@media(max-width:760px){.qv{grid-template-columns:1fr;overflow-y:auto}.qv .sk{aspect-ratio:1;height:auto}.qv .info{padding:28px 22px;overflow:visible}}
+#search{top:0;left:0;right:0;transform:translateY(-100%);max-height:100dvh}#search.on{transform:none}
+.sbox{display:flex;align-items:center;gap:16px;border-bottom:1px solid var(--ink);padding:8px 0}
+.sbox input{flex:1;border:0;background:none;color:var(--ink);font:400 clamp(26px,4vw,44px)/1.2 var(--serif);padding:10px 0;outline:none}
+.sbox input::-webkit-search-cancel-button{display:none}.sbox input::placeholder{color:var(--muted);opacity:.6}
+.sres{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:22px;padding:28px 0 40px;overflow-y:auto}
+.sres a{display:grid;gap:10px;animation:ci .5s var(--out) both}.sres .sk{aspect-ratio:4/5}.sres img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--out)}.sres a:hover img{transform:scale(1.05)}
+.sres h4{margin:0;font:400 19px/1.2 var(--serif)}
+.chips{display:flex;gap:10px;flex-wrap:wrap;padding-top:22px}
+.chip{min-height:38px;padding:0 18px;border:1px solid var(--line);border-radius:40px;font-size:13px;letter-spacing:.08em;transition:border-color .3s,color .3s}.chip:hover{border-color:var(--gold);color:var(--gold)}
+#mmenu .pbd{padding-top:20px}
+.ml{list-style:none;margin:0;padding:0}
+.ml>li{border-bottom:1px solid var(--line);opacity:0;transform:translateX(-16px);transition:opacity .5s,transform .6s var(--out)}
+#mmenu.on .ml>li{opacity:1;transform:none}
+#mmenu.on .ml>li:nth-child(2){transition-delay:.05s}#mmenu.on .ml>li:nth-child(3){transition-delay:.1s}#mmenu.on .ml>li:nth-child(4){transition-delay:.15s}#mmenu.on .ml>li:nth-child(5){transition-delay:.2s}#mmenu.on .ml>li:nth-child(6){transition-delay:.25s}
+.ml>li>a,.ml>li>button{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:62px;font:400 28px/1 var(--serif);text-align:left}
+.msub{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s var(--out)}.msub>div{overflow:hidden}
+.ml li.open .msub{grid-template-rows:1fr}
+.msub a{display:block;padding:9px 0 9px 4px;color:var(--muted);font-size:15px;letter-spacing:.06em}.msub a:last-child{margin-bottom:14px}
+.ml li.open .tg{transform:rotate(45deg)}.tg{transition:transform .4s var(--out)}
+#toast{position:fixed;left:50%;bottom:26px;z-index:70;transform:translate(-50%,calc(100% + 40px));visibility:hidden;width:max-content;display:flex;align-items:center;gap:14px;padding:12px 14px 12px 12px;background:var(--char);color:var(--cream);box-shadow:0 20px 40px -18px rgba(0,0,0,.5);transition:transform .6s var(--out),visibility .6s;max-width:calc(100% - 32px)}
+#toast.on{transform:translate(-50%,0);visibility:visible}#toast p{flex:1}#toast img{width:44px;height:55px;object-fit:cover}#toast p{margin:0;font-size:14px;line-height:1.35}#toast button{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--goldl);min-height:40px;padding:0 6px;white-space:nowrap}
+</style>
+<div id="scrim"></div>
+<aside class="pan drawer left" id="mmenu" aria-label="Menu" aria-hidden="true">
+ <div class="phd"><a class="logo" href="#home" style="justify-items:start" data-close><b style="padding-left:0">ELARA</b></a><button class="ib" data-close aria-label="Close menu"><svg class="ic"><use href="#i-x"/></svg></button></div>
+ <div class="pbd"><ul class="ml">
+  <li><a href="#home" data-close>Home</a></li>
+  <li id="mcol"><button aria-expanded="false">Collections <svg class="ic tg"><use href="#i-plus"/></svg></button><div class="msub"><div id="mmcats"></div></div></li>
+  <li><a href="#new-arrivals" data-close>New Arrivals</a></li>
+  <li><a href="#about" data-close>About Us</a></li>
+  <li><a href="#contact" data-close>Contact</a></li>
+  <li><button data-open="wish">Wishlist <span class="price" id="mwc" style="color:var(--muted)"></span></button></li>
+ </ul></div>
+ <div class="pft"><p class="note"><svg class="ic"><use href="#i-truck"/></svg>Complimentary insured shipping across India</p></div>
+</aside>
+<section class="pan" id="search" aria-label="Search" aria-hidden="true">
+ <div class="wrap" style="width:100%;padding-top:26px;display:flex;flex-direction:column;max-height:100dvh">
+  <div class="sbox"><svg class="ic" style="width:26px;height:26px"><use href="#i-search"/></svg><input id="sq" type="search" placeholder="Search rings, pearls, gold…" aria-label="Search the collection" autocomplete="off"><button class="ib" data-close aria-label="Close search"><svg class="ic"><use href="#i-x"/></svg></button></div>
+  <div class="chips" id="schips"></div>
+  <div class="sres" id="sres"></div>
+ </div>
+</section>
+<aside class="pan drawer" id="cart" aria-label="Shopping bag" aria-hidden="true">
+ <div class="phd"><h3>Your bag <small id="cartn"></small></h3><button class="ib" data-close aria-label="Close bag"><svg class="ic"><use href="#i-x"/></svg></button></div>
+ <div class="pbd" id="cartb"></div><div class="pft" id="cartf"></div>
+</aside>
+<aside class="pan drawer" id="wish" aria-label="Wishlist" aria-hidden="true">
+ <div class="phd"><h3>Wishlist <small id="wishn"></small></h3><button class="ib" data-close aria-label="Close wishlist"><svg class="ic"><use href="#i-x"/></svg></button></div>
+ <div class="pbd" id="wishb"></div>
+</aside>
+<div class="pan modal" id="qv" role="dialog" aria-modal="true" aria-label="Quick view" aria-hidden="true"><button class="ib xb" data-close aria-label="Close quick view"><svg class="ic"><use href="#i-x"/></svg></button><div class="qv" id="qvb"></div></div>
+<div class="pan modal sm" id="info" role="dialog" aria-modal="true" aria-hidden="true"><button class="ib xb" data-close aria-label="Close"><svg class="ic"><use href="#i-x"/></svg></button><div class="mbody" id="infob"></div></div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<main id="home-view">
+<!-- ============ HERO ============ -->
+<style>
+#home{position:relative;height:100svh;min-height:600px;overflow:hidden;color:var(--cream);background:#071810}
+.hbg{position:absolute;inset:-6% 0 0 0;will-change:transform}
+.hbg img{width:100%;height:100%;object-fit:cover;object-position:60% 50%;transform:scale(1.14);transition:transform 3.2s var(--out),opacity 1.2s;opacity:.0}
+body.ready .hbg img{transform:scale(1);opacity:1}
+#home::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,30,20,.86) 0%,rgba(6,30,20,.45) 46%,rgba(6,30,20,.08) 75%),linear-gradient(0deg,rgba(6,24,16,.6),transparent 40%)}
+.hcopy{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:center;padding-top:60px}
+.hcopy .kick{color:var(--goldl)}
+.hcopy h1{font-size:clamp(44px,6vw,92px);line-height:.98;max-width:min(9.5em,46vw);margin:22px 0 26px;font-weight:400}
+.hcopy h1 em{font-style:italic;color:#E2C47F}
+.hcopy p{max-width:40ch;font-size:clamp(16px,1.4vw,18px);color:rgba(251,248,241,.84);margin:0 0 40px}
+.hbtns{display:flex;gap:14px;flex-wrap:wrap}
+.btn.lt{background:var(--cream);color:var(--char)}.btn.ol{background:transparent;color:var(--cream);box-shadow:inset 0 0 0 1px rgba(243,235,221,.6)}
+.up{opacity:0;transform:translateY(34px);transition:opacity 1.2s var(--out),transform 1.3s var(--out)}
+body.ready .up{opacity:1;transform:none}
+body.ready .up:nth-child(2){transition-delay:.15s}body.ready .up:nth-child(3){transition-delay:.3s}body.ready .up:nth-child(4){transition-delay:.45s}
+.scrollcue{position:absolute;z-index:2;left:50%;bottom:28px;transform:translateX(-50%);display:grid;justify-items:center;gap:12px;font:400 10.5px/1 var(--sans);letter-spacing:.3em;text-transform:uppercase;color:rgba(243,235,221,.7)}
+.scrollcue i{width:1px;height:54px;background:rgba(243,235,221,.25);position:relative;overflow:hidden}
+.scrollcue i::after{content:"";position:absolute;left:0;top:0;width:1px;height:40%;background:var(--goldl);animation:cue 2.2s var(--ease) infinite}
+@keyframes cue{0%{transform:translateY(-100%)}100%{transform:translateY(260%)}}
+@media(max-width:700px){.hcopy h1{max-width:none}.hbg img{object-position:81% 50%}#home::after{background:linear-gradient(0deg,rgba(6,30,20,.9) 10%,rgba(6,30,20,.4) 60%,rgba(6,30,20,.22))}.hcopy{justify-content:flex-end;padding-bottom:132px}.scrollcue{bottom:16px;gap:8px}.scrollcue i{height:40px}}
+</style>
+<section id="home" aria-label="Welcome">
+ <div class="hbg" data-px=".25"><img src="img/hero.webp" alt="A diamond solitaire ring and a pearl necklace resting on dark lacquer in warm candlelight" width="1920" height="1080" fetchpriority="high"></div>
+ <div class="wrap hcopy">
+  <span class="kick up">Maison Elara · Fine Jewellery</span>
+  <h1 class="up">Elegance That Speaks <em>Without Words.</em></h1>
+  <p class="up">Heirloom pieces in gold, diamonds and pearls, made by hand for the moments you will want to remember.</p>
+  <div class="hbtns up"><a class="btn lt" href="#collections">Explore Collection</a><a class="btn ol" href="#about">Discover Our Story</a></div>
+ </div>
+ <a class="scrollcue" href="#collections" aria-label="Scroll to the collection"><span>Scroll</span><i></i></a>
+</section>
+
+<!-- ============ COLLECTION ============ -->
+<style>
+.chead{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:44px}
+.chead h2{margin-top:14px}
+.filters{display:flex;gap:28px;flex-wrap:wrap;scrollbar-width:none;margin-bottom:40px;border-bottom:1px solid var(--line)}
+.filters::-webkit-scrollbar{display:none}
+@media(max-width:760px){.filters{flex-wrap:nowrap;overflow-x:auto;gap:22px;margin-inline:calc(-1*max(4vw,20px));padding-inline:max(4vw,20px)}.filters button{flex:none}}
+.filters button{position:relative;min-height:46px;font:400 13px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);transition:color .3s}
+.filters button::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--ink);transform:scaleX(0);transition:transform .5s var(--out)}
+.filters button:hover{color:var(--ink)}.filters button[aria-pressed=true]{color:var(--ink)}.filters button[aria-pressed=true]::after{transform:scaleX(1)}
+.filters sup{font-size:10px;margin-left:3px;letter-spacing:0}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:48px 26px;transition:opacity .35s var(--ease),transform .35s var(--ease)}
+.grid.fade{opacity:0;transform:translateY(10px)}
+@media(max-width:1080px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 14px}}
+.card .ph{position:relative;aspect-ratio:4/5}
+.card .ph>a{position:absolute;inset:0}
+.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.card img.b{opacity:0}
+.card .sk.ok img.b{transition:opacity .9s var(--ease),transform 1.4s var(--out)}
+.card:hover .sk.ok img.b{opacity:1}.card:hover img{transform:scale(1.04)}
+.heart{position:absolute;top:10px;right:10px;z-index:2;width:42px;height:42px;display:grid;place-items:center;border-radius:50%;background:color-mix(in srgb,var(--bg) 88%,transparent);box-shadow:inset 0 0 0 1px var(--line);color:var(--ink);transition:transform .3s var(--out),color .3s}
+.heart:hover{transform:scale(1.08);color:var(--gold)}
+.heart[aria-pressed=true]{color:var(--gold)}.heart[aria-pressed=true] .ic{fill:currentColor;animation:bump .5s var(--out)}
+.tag{position:absolute;top:16px;left:16px;z-index:2;font:400 10.5px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:#fff;background:var(--char);padding:6px 9px}
+.qvb{position:absolute;left:10px;right:10px;bottom:10px;z-index:2;min-height:46px;display:flex;align-items:center;justify-content:center;gap:10px;background:color-mix(in srgb,var(--bg) 92%,transparent);font:400 12px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;opacity:0;transform:translateY(12px);transition:opacity .5s var(--ease),transform .6s var(--out),background .3s,color .3s}
+.card:hover .qvb,.qvb:focus-visible{opacity:1;transform:none}.qvb:hover{background:var(--ink);color:var(--bg)}
+@media(hover:none){.qvb{opacity:1;transform:none;left:auto;width:42px;min-height:42px;border-radius:50%;padding:0}.qvb span{display:none}}
+.meta{padding-top:18px;display:grid;gap:4px}
+.meta h3{font-size:clamp(19px,1.7vw,23px);line-height:1.2}.meta h3 a{background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .5s var(--ease)}.meta h3 a:hover{background-size:100% 1px}
+.meta p{margin:0;font-size:13.5px;color:var(--muted)}
+.more{display:flex;justify-content:center;margin-top:64px}
+.cnote{text-align:center;margin-top:18px;font-size:13px;color:var(--muted)}
+</style>
+<section class="band" id="collections">
+ <div class="wrap">
+  <div class="chead rv"><div><span class="kick">The collection</span><h2>Pieces to be kept,<br>not merely worn</h2></div><p class="lead">Each design is cast, set and polished by hand in our atelier, then signed with the Maison hallmark.</p></div>
+  <div class="filters rv" role="group" aria-label="Filter by category" id="filters"></div>
+  <div class="grid" id="grid"></div>
+  <div class="more"><button class="btn line" id="morebtn">View Collection <svg class="ic" style="width:16px"><use href="#i-arrow"/></svg></button></div>
+ </div>
+</section>
+
+<!-- ============ NEW ARRIVALS ============ -->
+<style>
+#new-arrivals{background:var(--ivory)}
+.nahead{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:40px}
+.arrows{display:flex;gap:10px}.arrows button{width:50px;height:50px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;transition:border-color .3s,color .3s,transform .2s}.arrows button:hover{border-color:var(--gold);color:var(--gold)}.arrows button:active{transform:scale(.93)}
+.track{display:flex;gap:26px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:6px}.track::-webkit-scrollbar{display:none}
+.track>.card{flex:0 0 calc((100% - 52px)/3);scroll-snap-align:start}
+@media(max-width:900px){.track>.card{flex-basis:calc((100% - 26px)/2)}}@media(max-width:560px){.track>.card{flex-basis:78%}}
+</style>
+<section class="band" id="new-arrivals">
+ <div class="wrap">
+  <div class="nahead rv"><div><span class="kick">New arrivals</span><h2>Just from the atelier</h2></div><div class="arrows"><button id="naprev" aria-label="Previous pieces"><svg class="ic"><use href="#i-back"/></svg></button><button id="nanext" aria-label="Next pieces"><svg class="ic"><use href="#i-arrow"/></svg></button></div></div>
+  <div class="track" id="natrack" tabindex="0" aria-label="New arrivals"></div>
+ </div>
+</section>
+
+<!-- ============ BRAND STORY ============ -->
+<style>
+.story{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(40px,7vw,110px);align-items:center}
+.sfig{position:relative;aspect-ratio:4/5;overflow:hidden;clip-path:inset(12% 12% 12% 12%);transition:clip-path 1.6s var(--out)}
+.sfig.in{clip-path:inset(0)}
+.sfig .sk{position:absolute;inset:-8% 0}.sfig img{width:100%;height:100%;object-fit:cover;transform:scale(1.15);transition:transform 2s var(--out),opacity 1s}
+.sfig.in img{transform:scale(1)}
+.scap{position:absolute;left:20px;bottom:18px;z-index:2;font:italic 400 16px var(--serif);color:#F3EBDD;text-shadow:0 1px 8px rgba(0,0,0,.3)}
+.stext h2{margin:16px 0 28px}
+.stext p{color:var(--muted);margin:0 0 18px;max-width:46ch}
+.sign{font:italic 400 30px/1 var(--serif);color:var(--gold);margin:30px 0 36px}
+.stats{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:clamp(24px,4vw,54px);padding:30px 0 34px;border-top:1px solid var(--line);margin-top:34px}
+.stats b{display:block;font:400 40px/1 var(--serif)}.stats span{font-size:12.5px;letter-spacing:.1em;color:var(--muted)}
+@media(max-width:860px){.story{grid-template-columns:1fr}}
+</style>
+<section class="band" id="about">
+ <div class="wrap story">
+  <figure class="sfig" style="margin:0" id="sfig"><div class="sk" data-px=".08"><img class="m" src="img/story.webp" alt="A pearl necklace, solitaire ring and pearl earrings arranged on marble before draped champagne silk" loading="lazy" width="1000" height="1250"></div><figcaption class="scap">The Perle and Lumière pieces, photographed in the atelier</figcaption></figure>
+  <div class="stext">
+   <span class="kick rv">Our story</span>
+   <h2 class="rv">Crafted With Passion.<br><em style="font-style:italic">Designed to Last.</em></h2>
+   <p class="rv">Maison Elara began at a single goldsmith's bench, with a belief that the finest jewellery should feel effortless to wear and impossible to forget.</p>
+   <p class="rv">Today every piece is still made the slow way: sketched by hand, cast in recycled 18K gold, and set stone by stone under the loupe by artisans who sign their work.</p>
+   <div class="stats rv"><div><b>18K</b><span>Recycled gold</span></div><div><b>40+</b><span>Hours per piece</span></div><div><b>∞</b><span>Lifetime care</span></div></div>
+   <button class="btn line rv" data-info="story">Our Story <svg class="ic" style="width:16px"><use href="#i-arrow"/></svg></button>
+  </div>
+ </div>
+</section>
+
+<!-- ============ LUXURY EXPERIENCE ============ -->
+<style>
+#experience{background:var(--char);color:var(--cream);padding:clamp(64px,8vw,110px) 0}
+.feats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.feat{padding:clamp(34px,4vw,56px) clamp(20px,3vw,44px);text-align:center;display:grid;justify-items:center;gap:14px;transition:background .6s var(--ease)}
+.feat+.feat{border-left:1px solid var(--line)}
+.feat:hover{background:rgba(255,255,255,.04)}#experience .feats,#experience .feat+.feat{border-color:rgba(251,248,241,.14)}#experience .feat p{color:rgba(251,248,241,.7)}#experience .feat svg{stroke:var(--goldl)}
+.feat svg{width:58px;height:58px;fill:none;stroke:var(--gold);stroke-width:1;stroke-linecap:round;stroke-linejoin:round;transition:transform .7s var(--out)}
+.feat svg *{stroke-dasharray:160;stroke-dashoffset:0;transition:stroke-dashoffset 1.4s var(--ease)}
+.feat:hover svg{transform:translateY(-4px)}.feat:hover svg *{animation:redraw 1.4s var(--ease)}
+@keyframes redraw{0%{stroke-dashoffset:160}100%{stroke-dashoffset:0}}
+.feat h3{font-size:clamp(24px,2.2vw,30px)}.feat p{margin:0;color:var(--muted);max-width:32ch;font-size:15px}
+@media(max-width:760px){.feats{grid-template-columns:1fr}.feat+.feat{border-left:0;border-top:1px solid var(--line)}}
+</style>
+<section id="experience" aria-label="The Elara experience">
+ <div class="wrap"><div class="feats">
+  <div class="feat rv"><svg viewBox="0 0 64 64"><circle cx="27" cy="27" r="14"/><path d="M37 37l15 15"/><path d="M21 24l4-4h4l4 4-6 8-6-8Z"/></svg><h3>Exceptional Craftsmanship</h3><p>Every claw is shaped and every stone set by hand, then inspected under 10× magnification.</p></div>
+  <div class="feat rv" style="--d:.1s"><svg viewBox="0 0 64 64"><path d="M20 14h24l10 12-22 26L10 26l10-12Z"/><path d="M10 26h44M26 14l6 38 6-38"/></svg><h3>Premium Quality Materials</h3><p>Conflict-free diamonds, cultured pearls of fine lustre and hallmarked recycled 18K gold.</p></div>
+  <div class="feat rv" style="--d:.2s"><svg viewBox="0 0 64 64"><path d="M20 10h24M20 54h24M22 10c0 12 20 14 20 22S22 42 22 54M42 10c0 12-20 14-20 22s20 10 20 22"/></svg><h3>Timeless Designs</h3><p>Quiet forms drawn to outlast trends, made to be worn daily and handed down.</p></div>
+ </div></div>
+</section>
+
+<!-- ============ TESTIMONIALS ============ -->
+<style>
+.tes{text-align:center;max-width:900px;margin:0 auto}
+.tstage{display:grid;margin:34px 0 40px}
+.tslide{grid-area:1/1;opacity:0;transform:translateY(16px);transition:opacity .9s var(--ease),transform 1s var(--out);visibility:hidden}
+.tslide.on{opacity:1;transform:none;visibility:visible}
+.stars{display:flex;justify-content:center;gap:4px;color:var(--gold)}.stars .ic{width:16px;height:16px;fill:currentColor;stroke:none}
+.tslide blockquote{margin:24px 0 26px;font:400 clamp(26px,3.3vw,40px)/1.3 var(--serif);font-style:italic}
+.tslide cite{font:400 12.5px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;font-style:normal}
+.tslide cite span{display:block;margin-top:8px;color:var(--muted);letter-spacing:.06em;text-transform:none;font-size:13.5px}
+.tctl{display:flex;justify-content:center;align-items:center;gap:22px}
+.dots{display:flex;gap:4px}.dots button{width:30px;height:44px;display:grid;place-items:center}.dots button::before{content:"";width:22px;height:1px;background:var(--line);transition:background .4s,height .4s}.dots button[aria-current=true]::before{background:var(--ink);height:2px}
+.tctl>button{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;transition:color .3s}.tctl>button:hover{color:var(--gold)}
+.small{font-size:12.5px;color:var(--muted)}
+</style>
+<section class="band" id="reviews" aria-label="Client reviews">
+ <div class="wrap tes rv">
+  <span class="kick">In their words</span>
+  <div class="tstage" id="tstage" aria-live="polite"></div>
+  <div class="tctl"><button id="tprev" aria-label="Previous review"><svg class="ic"><use href="#i-back"/></svg></button><div class="dots" id="tdots"></div><button id="tnext" aria-label="Next review"><svg class="ic"><use href="#i-arrow"/></svg></button></div>
+  <p class="small" style="margin-top:18px">Sample reviews for this demonstration storefront.</p>
+ </div>
+</section>
+
+<!-- ============ SOCIAL GALLERY ============ -->
+<style>
+#journal{padding-bottom:clamp(76px,10vw,140px)}
+.ghead{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:36px}
+.gal{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.gal a{position:relative;aspect-ratio:1;overflow:hidden}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--out),opacity .8s}
+.gal a:hover img{transform:scale(1.08)}
+.gal a::after{content:"View on Instagram";position:absolute;inset:0;display:grid;place-items:center;background:rgba(6,30,20,.45);color:#FBF8F1;font:400 11px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;opacity:0;transition:opacity .5s}
+.gal a:hover::after{opacity:1}
+@media(max-width:900px){.gal{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+<section id="journal" aria-label="Follow our journey">
+ <div class="wrap">
+  <div class="ghead rv"><div><span class="kick">@maison.elara</span><h2 style="margin-top:14px">Follow Our Journey</h2></div><a class="tl" href="https://www.instagram.com/" target="_blank" rel="noopener">Follow on Instagram <svg class="ic" style="width:16px"><use href="#i-arrow"/></svg></a></div>
+  <div class="gal" id="gal"></div>
+ </div>
+</section>
+</main>
+
+<!-- ============ PRODUCT DETAIL ============ -->
+<style>
+#pdp{display:none;padding-top:96px}
+body.pd #pdp{display:block}body.pd #home-view{display:none}
+.crumbs{display:flex;gap:10px;flex-wrap:wrap;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding:22px 0 30px}.crumbs a:hover{color:var(--ink)}
+.pd-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(32px,6vw,96px);align-items:start}
+.pgal{display:grid;grid-template-columns:84px 1fr;gap:16px}
+.thumbs{display:grid;gap:12px;align-content:start}.thumbs button{aspect-ratio:4/5;opacity:.55;transition:opacity .3s;outline-offset:2px}.thumbs button[aria-pressed=true]{opacity:1;box-shadow:0 0 0 1px var(--ink)}.thumbs img{width:100%;height:100%;object-fit:cover}
+.zoom{position:relative;aspect-ratio:4/5;overflow:hidden;cursor:zoom-in}
+.zoom img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s var(--out),opacity .6s var(--ease)!important}
+.zoom.z{cursor:zoom-out}.zoom.z img.m{transform:scale(2.2);transition:transform .25s var(--ease),opacity .6s!important}
+.zhint{position:absolute;right:14px;bottom:14px;z-index:2;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;background:color-mix(in srgb,var(--bg) 85%,transparent);padding:8px 12px;pointer-events:none;transition:opacity .3s}.zoom.z .zhint{opacity:0}
+.pinfo{position:sticky;top:96px}
+.pinfo h1{font-size:clamp(38px,4.4vw,58px);margin:14px 0 14px}
+.pinfo .price{font-size:21px}
+.pdesc{color:var(--muted);margin:22px 0 28px}
+.opt{margin-bottom:24px}.opt .ol{display:flex;justify-content:space-between;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:12px}.opt .ol span{color:var(--muted);letter-spacing:.04em;text-transform:none}
+.opt .ol button{text-decoration:underline;text-underline-offset:4px;color:var(--muted);letter-spacing:.04em;text-transform:none;min-height:24px}
+.sw{display:flex;flex-wrap:wrap;gap:8px}
+.sw button{min-width:52px;min-height:46px;padding:0 16px;border:1px solid var(--line);font-size:14px;transition:border-color .3s,background .3s,color .3s}
+.sw button:hover{border-color:var(--ink)}.sw button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.opt.err .sw{animation:shake .45s}.opt.err .ol{color:#B3412E}
+@keyframes shake{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
+.metal{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--muted);margin-bottom:24px}.metal i{width:16px;height:16px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+.actions{display:grid;grid-template-columns:1fr 54px;gap:10px;margin:8px 0 22px}
+.actions .btn{min-height:56px}
+.wbtn{border:1px solid var(--line);display:grid;place-items:center;transition:border-color .3s,color .3s}.wbtn:hover{border-color:var(--ink)}.wbtn[aria-pressed=true]{color:var(--gold)}.wbtn[aria-pressed=true] .ic{fill:currentColor}
+.btn .ck{width:18px;height:18px;stroke-dasharray:30;stroke-dashoffset:30}
+.btn.added{background:var(--gold);color:#fff}.btn.added .ck{animation:ckd .5s .1s var(--ease) forwards}
+@keyframes ckd{to{stroke-dashoffset:0}}
+.assure{display:grid;gap:10px;padding:20px 0;border-top:1px solid var(--line)}
+.acc{border-top:1px solid var(--line)}.acc:last-child{border-bottom:1px solid var(--line)}
+.acc button{width:100%;min-height:58px;display:flex;justify-content:space-between;align-items:center;font-size:12.5px;letter-spacing:.18em;text-transform:uppercase}
+.acc .msub>div p,.acc .msub>div li{color:var(--muted);font-size:15px;margin:0 0 10px}.acc .msub>div ul{margin:0 0 16px;padding-left:18px}
+.acc.open .msub{grid-template-rows:1fr}.acc.open .tg{transform:rotate(45deg)}
+.recs{margin-top:clamp(80px,10vw,140px)}
+.recs .grid{margin-top:36px}
+@media(max-width:900px){.pd-grid{grid-template-columns:1fr}.pinfo{position:static}.pgal{grid-template-columns:1fr}.thumbs{grid-template-columns:repeat(4,64px);order:2}}
+</style>
+<main id="pdp" aria-live="polite"></main>
+
+<!-- ============ FOOTER ============ -->
+<style>
+footer{background:var(--char);color:#EEF1EA;padding:clamp(64px,8vw,104px) 0 34px;margin-top:0}
+footer .kick{color:var(--goldl)}
+.fnews{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;padding-bottom:58px;border-bottom:1px solid rgba(238,241,234,.14)}
+.fnews h2{font-size:clamp(32px,3.6vw,46px);margin-top:14px}
+.nform{display:flex;border-bottom:1px solid rgba(238,241,234,.5);transition:border-color .3s}.nform:focus-within{border-color:var(--goldl)}
+.nform input{flex:1;background:none;border:0;color:#F3EBDD;font:300 16px var(--sans);padding:16px 0;outline:none}.nform input::placeholder{color:rgba(238,241,234,.5)}
+.nform button{font:400 12px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;padding:0 6px;min-height:50px;color:var(--goldl);display:flex;align-items:center;gap:10px;transition:gap .4s var(--out)}.nform button:hover{gap:16px}
+.nmsg{font-size:13.5px;margin:12px 0 0;min-height:1.4em;color:rgba(238,241,234,.7)}.nmsg.bad{color:#E79A84}
+.fcols{display:grid;grid-template-columns:1.6fr 1fr 1fr 1.2fr;gap:40px;padding:58px 0}
+.fcols h4{margin:0 0 18px;font:400 11.5px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:rgba(238,241,234,.55)}
+.fcols ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}.fcols li a,.fcols li button{display:inline-block;padding:5px 0;font-size:15px;color:#EEF1EA;transition:color .3s,transform .4s var(--out)}.fcols li a:hover,.fcols li button:hover{color:var(--goldl);transform:translateX(4px)}
+.fbrand p{color:rgba(238,241,234,.65);max-width:34ch;margin:18px 0 22px;font-size:15px}
+.fbrand .logo{justify-items:start}.fbrand .logo b,.fbrand .logo small{padding-left:0}
+.soc{display:flex;gap:10px}.soc a{width:42px;height:42px;border:1px solid rgba(238,241,234,.25);border-radius:50%;display:grid;place-items:center;font:400 11px var(--sans);letter-spacing:.08em;transition:border-color .3s,color .3s,transform .4s var(--out)}.soc a:hover{border-color:var(--goldl);color:var(--goldl);transform:translateY(-2px)}
+.contact p{margin:0 0 8px;font-size:15px;color:rgba(238,241,234,.8)}
+.fbot{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding-top:28px;border-top:1px solid rgba(238,241,234,.14);font-size:12.5px;color:rgba(238,241,234,.55)}
+.pay{display:flex;gap:8px;flex-wrap:wrap}.pay span{height:28px;padding:0 10px;display:grid;place-items:center;border:1px solid rgba(238,241,234,.22);border-radius:4px;font:500 11px/1 var(--sans);letter-spacing:.06em;color:#EEF1EA}
+@media(max-width:900px){.fnews{grid-template-columns:1fr}.fcols{grid-template-columns:1fr 1fr}.fbrand{grid-column:1/-1}}
+@media(max-width:480px){.fcols{grid-template-columns:1fr}}
+</style>
+<footer>
+ <div class="wrap">
+  <div class="fnews">
+   <div><span class="kick">The Elara letter</span><h2>Private previews, atelier stories and first access to new pieces.</h2></div>
+   <form id="nform" novalidate><div class="nform"><input id="nemail" type="email" placeholder="Your email address" aria-label="Email address" autocomplete="email"><button type="submit">Subscribe <svg class="ic" style="width:16px"><use href="#i-arrow"/></svg></button></div><p class="nmsg" id="nmsg" role="status"></p></form>
+  </div>
+  <div class="fcols">
+   <div class="fbrand"><a class="logo" href="#home"><b>ELARA</b><small>Premium Jewellery</small></a><p>Fine jewellery in recycled gold, diamonds and pearls, made by hand to be worn every day and kept for a lifetime.</p>
+    <div class="soc"><a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram">IG</a><a href="https://www.pinterest.com/" target="_blank" rel="noopener" aria-label="Pinterest">PI</a><a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook">FB</a><a href="https://www.youtube.com/" target="_blank" rel="noopener" aria-label="YouTube">YT</a></div></div>
+   <div><h4>Shop</h4><ul id="fshop"></ul></div>
+   <div><h4>Client care</h4><ul><li><a href="#contact">Contact</a></li><li><button data-info="shipping">Shipping Information</button></li><li><button data-info="returns">Returns</button></li><li><button data-info="care">Jewellery Care</button></li><li><button data-info="privacy">Privacy Policy</button></li><li><button data-info="terms">Terms &amp; Conditions</button></li></ul></div>
+   <div class="contact" id="contact"><h4>Visit the atelier</h4><p>12 Lavelle Road<br>Bengaluru 560001</p><p>concierge@maisonelara.in</p><p>+91 80 4000 1200</p><p style="color:rgba(238,241,234,.55);font-size:13.5px">Tue – Sun · 11am – 8pm, by appointment</p></div>
+  </div>
+  <div class="fbot"><span>© 2026 Maison Elara. A sample brand: products, prices and reviews are demonstration content.</span><div class="pay" aria-label="Accepted payment methods"><span>VISA</span><span>Mastercard</span><span>AMEX</span><span>RuPay</span><span>UPI</span><span>PayPal</span></div></div>
+ </div>
+</footer>
+
+<!-- ============ CURSOR ============ -->
+<style>
+.cur{position:fixed;left:0;top:0;z-index:90;pointer-events:none;border-radius:50%;transform:translate(-50%,-50%);display:none}
+.cur.r{width:36px;height:36px;border:1px solid var(--gold);transition:width .45s var(--out),height .45s var(--out),background .45s,border-color .45s,opacity .3s;display:none;place-items:center;font:400 10px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:#fff}
+.cur.r span{opacity:0;transition:opacity .3s}
+.cur.r.big{width:86px;height:86px;background:rgba(14,42,30,.9);border-color:transparent}.cur.r.big span{opacity:1}
+.cur.r.hov{width:54px;height:54px;background:rgba(200,170,116,.12)}
+@media(pointer:fine){.cur.r.live{display:grid}}
+</style>
+<div class="cur r" id="cur" aria-hidden="true"><span>View</span></div>
+
+<script>
+{
+/* ---------------- data ---------------- */
+const RS=['5','6','7','8','9','10','11','12','13','14','15','16'];
+const P=[
+ {id:'lumiere-solitaire',img:'solitaire',name:'Lumière Solitaire Ring',cat:'Rings',col:'Lumière Bridal',metal:'18K yellow gold',mc:'#D9B46A',price:245000,isNew:false,
+  short:'A round brilliant diamond held aloft on six slender claws.',
+  desc:'Our signature engagement ring. A round brilliant diamond sits high on six fine claws above a slim, comfort-fit band, so light can enter from every angle.',
+  spec:['Round brilliant diamond, F–G colour, VS clarity','Six-claw cathedral setting','Band width 1.8 mm, comfort fit','Certificate of authenticity included'],
+  opts:[{k:'Carat',v:[['0.75 ct',185000],['1.0 ct',245000],['1.5 ct',395000]],def:1},{k:'Ring size',v:RS,req:1,guide:1}]},
+ {id:'eternelle-band',img:'eternity',name:'Éternelle Diamond Band',cat:'Rings',col:'Lumière Bridal',metal:'18K white gold',mc:'#D7D7D4',price:168000,isNew:false,
+  short:'A continuous circle of hand-set brilliants.',
+  desc:'Thirty-eight brilliant-cut diamonds encircle the band without interruption, each held by shared beads so the metal almost disappears.',
+  spec:['38 round brilliants, 1.1 ct total','Shared-bead pavé setting','Band width 2.2 mm','Made to order in your size'],
+  opts:[{k:'Ring size',v:RS,req:1,guide:1}]},
+ {id:'verdure-emerald',img:'emerald',name:'Verdure Emerald Ring',cat:'Rings',col:'Heritage Gold',metal:'18K yellow gold',mc:'#D9B46A',price:320000,isNew:true,
+  short:'An oval emerald framed by a halo of diamonds.',
+  desc:'A saturated oval emerald, ringed by twenty-two diamonds and lifted on four claws. A cocktail ring with the poise of an heirloom.',
+  spec:['Oval emerald, approx. 2.1 ct','Halo of 22 round brilliants','Four-claw setting','Certificate of authenticity included'],
+  opts:[{k:'Ring size',v:RS,req:1,guide:1}]},
+ {id:'aurore-dome',img:'dome',name:'Aurore Dome Band',cat:'Rings',col:'Everyday Fine',metal:'18K rose gold',mc:'#E2A891',price:92000,isNew:true,
+  short:'A softly domed band with a single flush-set diamond.',
+  desc:'Sculpted for daily wear, this generous domed band carries one small diamond set flush into the gold, a quiet spark that catches the light.',
+  spec:['Flush-set round diamond, 0.05 ct','Domed profile, 5 mm wide','High polish finish','Stacks with the Éternelle band'],
+  opts:[{k:'Ring size',v:RS,req:1,guide:1}]},
+ {id:'perle-pendant',img:'pearlnecklace',name:'Perle Solitaire Necklace',cat:'Necklaces',col:'Perle',metal:'18K yellow gold',mc:'#D9B46A',price:78000,isNew:false,
+  short:'A single lustrous pearl on a fine cable chain.',
+  desc:'One cultured pearl, chosen for its depth of lustre, suspended from a delicate gold cable chain. The necklace you will reach for every morning.',
+  spec:['Cultured pearl, 9–9.5 mm','Fine cable chain','Lobster clasp with Maison tag','Adjustable at 16" and 18"'],
+  opts:[{k:'Chain length',v:['16"','18"','20"'],def:1}]},
+ {id:'etoile-drop',img:'dropnecklace',name:'Étoile Diamond Pendant',cat:'Necklaces',col:'Lumière Bridal',metal:'18K white gold',mc:'#D7D7D4',price:135000,isNew:true,
+  short:'A brilliant diamond drop on a liquid snake chain.',
+  desc:'A brilliant-cut diamond in a four-claw basket, crowned by a tiny accent stone and hung from a supple snake chain that lies like silk.',
+  spec:['Round brilliant diamond, 0.5 ct','Accent diamond at the bail','Snake chain, 1.2 mm','Spring-ring clasp'],
+  opts:[{k:'Chain length',v:['16"','18"','20"'],def:1}]},
+ {id:'clair-studs',img:'studs',name:'Clair Diamond Studs',cat:'Earrings',col:'Lumière Bridal',metal:'18K white gold',mc:'#D7D7D4',price:195000,isNew:false,
+  short:'Classic four-claw diamond studs.',
+  desc:'A perfectly matched pair of brilliant-cut diamonds in four-claw baskets: the most versatile piece in any jewellery box.',
+  spec:['Matched pair, 1.0 ct total','Four-claw basket setting','Secure screw-back posts','Certificate of authenticity included'],
+  opts:[{k:'Carat (pair)',v:[['0.5 ct',110000],['1.0 ct',195000],['1.5 ct',310000]],def:1},{k:'Backing',v:['Push-back','Screw-back'],def:1}]},
+ {id:'perle-drops',img:'pearldrops',name:'Perle Drop Earrings',cat:'Earrings',col:'Perle',metal:'18K yellow gold',mc:'#D9B46A',price:86000,isNew:false,
+  short:'Pearls that sway beneath a diamond stud.',
+  desc:'A diamond stud gives way to a slender gold drop and a lustrous cultured pearl. Day-to-evening, with a gentle movement as you turn.',
+  spec:['Cultured pearls, 8 mm','Diamond studs, 0.2 ct total','Drop length 24 mm','Butterfly backs'],
+  opts:[]},
+ {id:'soleil-hoops',img:'hoops',name:'Soleil Gold Hoops',cat:'Earrings',col:'Everyday Fine',metal:'18K yellow gold',mc:'#D9B46A',price:64000,isNew:true,
+  short:'Polished, weighty hoops with a hinged close.',
+  desc:'Round-wire hoops with real presence, polished to a mirror finish and closed with a concealed hinge that clicks softly into place.',
+  spec:['Hollow round wire, 2.4 mm','Diameter options below','Concealed hinge closure','Lightweight for all-day wear'],
+  opts:[{k:'Diameter',v:['18 mm','22 mm','28 mm'],def:1}]},
+ {id:'riviere-tennis',img:'tennis',name:'Rivière Tennis Bracelet',cat:'Bracelets',col:'Lumière Bridal',metal:'18K white gold',mc:'#D7D7D4',price:285000,isNew:false,
+  short:'A flowing line of brilliant diamonds.',
+  desc:'A river of individually set brilliants, articulated link by link so it moves with the wrist. Finished with a hidden box clasp and safety catch.',
+  spec:['44 round brilliants, 3.0 ct total','Individually articulated settings','Hidden box clasp with safety','Made to your wrist size'],
+  opts:[{k:'Wrist size',v:['S · 15.5 cm','M · 17 cm','L · 18.5 cm'],req:1}]},
+ {id:'heritage-cuff',img:'cuff',name:'Héritage Cuff',cat:'Bracelets',col:'Heritage Gold',metal:'18K yellow gold',mc:'#D9B46A',price:148000,isNew:false,
+  short:'An open cuff with diamond-tipped terminals.',
+  desc:'A sculptural open cuff in solid gold, its two polished spheres each crowned with a single diamond. Slips on and holds gently.',
+  spec:['Two diamonds, 0.12 ct total','Solid 18K gold, 6 mm profile','Slight flex for fit','Engraving available on request'],
+  opts:[{k:'Wrist size',v:['S','M','L'],req:1}]},
+ {id:'maille-link',img:'links',name:'Maille Link Bracelet',cat:'Bracelets',col:'Everyday Fine',metal:'18K yellow gold',mc:'#D9B46A',price:72000,isNew:false,
+  short:'Interlocking cable links with a disc tag.',
+  desc:'Generous cable links interlock in a chain that is both bold and fluid, finished with a polished disc tag ready for initials.',
+  spec:['Cable links, 4.5 mm','Polished disc tag','Lobster clasp','Complimentary initial engraving'],
+  opts:[{k:'Length',v:['16 cm','17.5 cm','19 cm'],def:1}]}
+];
+const CATS=['All Jewellery','Rings','Necklaces','Earrings','Bracelets'];
+const COLS=['Lumière Bridal','Perle','Heritage Gold','Everyday Fine'];
+const REV=[
+ ['The Lumière ring arrived in the most beautiful box, and it is even finer in person. It catches the light all day.','Ananya R.','Lumière Solitaire Ring · Mumbai'],
+ ['I wear the Perle necklace every single day. Understated, beautifully made, and it never tangles.','Meera K.','Perle Solitaire Necklace · Bengaluru'],
+ ['The concierge helped me choose studs for my wife over a video call. Calm, knowledgeable and never pushy.','Arjun S.','Clair Diamond Studs · Delhi'],
+ ['You can feel the hand-finishing. The tennis bracelet sits perfectly and the clasp is wonderfully secure.','Ishita M.','Rivière Tennis Bracelet · Pune'],
+ ['Resized my band within a week at no charge. This is how jewellery service should feel.','Kabir & Tara','Éternelle Diamond Band · Hyderabad']
+];
+const INFO={
+ story:['Our story',`<p>Maison Elara was founded on a simple promise: jewellery should be made slowly, worn often and kept for generations.</p><h4>The bench</h4><p>Every design begins as a pencil sketch at the atelier bench. Our goldsmiths cast in recycled 18K gold, then file, set and polish each piece by hand.</p><h4>The stones</h4><p>We work only with conflict-free diamonds and cultured pearls chosen one by one for lustre, and every significant stone travels with its certificate.</p><h4>The promise</h4><p>Each piece carries lifetime care: complimentary cleaning, claw checks and polishing, for as long as you own it.</p>`],
+ shipping:['Shipping information',`<p>Every order travels fully insured, in our signature box, with signature on delivery.</p><table><tr><th>Region</th><th>Time</th><th>Cost</th></tr><tr><td>Metro cities</td><td>2–3 days</td><td>Complimentary</td></tr><tr><td>Rest of India</td><td>3–5 days</td><td>Complimentary</td></tr><tr><td>International</td><td>5–9 days</td><td>Quoted at checkout</td></tr></table><p style="margin-top:16px">Made-to-order sizes ship within 10–14 working days.</p>`],
+ returns:['Returns',`<p>If a piece is not quite right, return it unworn within 15 days of delivery for a full refund or exchange.</p><h4>How it works</h4><ul><li>Contact the concierge to arrange an insured collection.</li><li>Pack the piece in its original box with the certificate.</li><li>Refunds reach your original payment method within 7 working days.</li></ul><p>Engraved and made-to-order pieces can be resized but not returned.</p>`],
+ care:['Jewellery care',`<p>Fine jewellery loves to be worn, and a little care keeps it brilliant.</p><ul><li>Put jewellery on last, after perfume and creams.</li><li>Store pieces separately in their pouches to avoid scratches.</li><li>Wipe pearls with a soft dry cloth after wearing; never soak them.</li><li>Bring pieces to the atelier once a year for a complimentary clean and claw check.</li></ul>`],
+ privacy:['Privacy policy',`<p>We collect only what we need to fulfil your order and care for your pieces: your name, contact details, delivery address and order history.</p><p>We never sell personal data. Payment details are processed by our payment partners and are never stored by us.</p><p>You may request a copy of your data, or its deletion, at any time by writing to the concierge.</p>`],
+ terms:['Terms &amp; conditions',`<p>Prices are shown in Indian rupees and include applicable taxes. Natural stones vary slightly, so each piece is unique.</p><p>An order is confirmed once payment is received and the piece is reserved for you. Made-to-order pieces begin production on confirmation.</p><p>All designs, images and text are the property of Maison Elara.</p>`],
+ size:['Ring size guide',`<p>Measure the inside diameter of a ring that already fits, or wrap a strip of paper around your finger and measure its length.</p><table><tr><th>Size</th><th>Diameter</th><th>Circumference</th></tr>${RS.map((s,i)=>`<tr><td>${s}</td><td>${(15.7+i*.4).toFixed(1)} mm</td><td>${(49.3+i*1.26).toFixed(1)} mm</td></tr>`).join('')}</table><p style="margin-top:16px">Between sizes? Choose the larger. Every ring includes one complimentary resize.</p>`]
+};
+
+/* ---------------- helpers ---------------- */
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const fmt=n=>'₹'+n.toLocaleString('en-IN');
+const byId=id=>P.find(p=>p.id===id);
+const src=(p,v='a')=>`img/${p.img}_${v}.webp`;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nav=$('#nav'),toast=$('#toast');
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const store={get(k,d){try{const v=JSON.parse(localStorage.getItem(k));return Array.isArray(v)?v:d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let cart=store.get('elara-cart',[]).filter(i=>byId(i.id)),wish=store.get('elara-wish',[]).filter(byId);
+const ico=(n,st='')=>`<svg class="ic" ${st}><use href="#i-${n}"/></svg>`;
+function skel(root){$$('.sk',root).forEach(w=>{const im=$('img.m',w)||$('img',w);if(!im)return;const done=()=>w.classList.add('ok');if(im.complete&&im.naturalWidth)done();else{im.addEventListener('load',done,{once:true});im.addEventListener('error',done,{once:true})}})}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px',threshold:.08});
+const watch=root=>$$('.rv,.sfig',root).forEach(el=>io.observe(el));
+const priceOf=(p,sel)=>{let pr=p.price;p.opts.forEach((o,i)=>{const v=o.v[sel?.[i]];if(Array.isArray(v))pr=v[1]});return pr};
+const label=v=>Array.isArray(v)?v[0]:v;
+const defSel=p=>p.opts.map(o=>o.req?null:(o.def??0));
+const fromPrice=p=>{const o=p.opts.find(o=>Array.isArray(o.v[0]));return o?Math.min(...o.v.map(v=>v[1])):p.price};
+
+/* ---------------- product card ---------------- */
+function card(p,i=0){const w=wish.includes(p.id);return `<article class="card rv" style="--d:${(i%4)*.09}s">
+ <div class="ph sk"><a href="#p-${p.id}" data-cursor="view" aria-label="${esc(p.name)}"><img class="m" src="${src(p)}" alt="${esc(p.name)}, ${esc(p.metal)}" loading="lazy" decoding="async" width="720" height="900"><img class="b" src="${src(p,'b')}" alt="" loading="lazy" decoding="async" width="720" height="900"></a>
+ ${p.isNew?'<span class="tag">New</span>':''}
+ <button class="heart" data-wish="${p.id}" aria-pressed="${w}" aria-label="${w?'Remove from':'Add to'} wishlist">${ico('heart')}</button>
+ <button class="qvb" data-qv="${p.id}" aria-label="Quick view ${esc(p.name)}">${ico('eye','style="width:18px"')}<span>Quick view</span></button></div>
+ <div class="meta"><h3><a href="#p-${p.id}">${esc(p.name)}</a></h3><p>${esc(p.metal)} · ${esc(p.short)}</p><span class="price">${p.opts.some(o=>Array.isArray(o.v[0]))?'From ':''}${fmt(fromPrice(p))}</span></div></article>`}
+
+/* ---------------- collection grid ---------------- */
+let filt='All Jewellery',expanded=false;const grid=$('#grid'),more=$('#morebtn');
+function renderFilters(){$('#filters').innerHTML=CATS.map(c=>`<button aria-pressed="${c===filt}" data-f="${c}">${c}<sup>${c==='All Jewellery'?P.length:P.filter(p=>p.cat===c||p.col===c).length}</sup></button>`).join('')+(COLS.includes(filt)?`<button aria-pressed="true" data-f="${filt}">${filt}</button>`:'')}
+function renderGrid(anim){const list=filt==='All Jewellery'?P:P.filter(p=>p.cat===filt||p.col===filt);const show=(filt==='All Jewellery'&&!expanded)?list.slice(0,8):list;
+ const go=()=>{grid.innerHTML=show.map(card).join('');skel(grid);watch(grid);grid.classList.remove('fade');more.hidden=show.length>=list.length;};
+ if(anim&&!RM){grid.classList.add('fade');setTimeout(go,320)}else go()}
+function setFilter(f,scroll){filt=f;expanded=false;renderFilters();renderGrid(true);if(scroll){if(document.body.classList.contains('pd'))location.hash='collections';else $('#collections').scrollIntoView({behavior:RM?'auto':'smooth'})}}
+$('#filters').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b)setFilter(b.dataset.f)});
+more.addEventListener('click',()=>{expanded=true;renderGrid(true)});
+
+/* ---------------- new arrivals ---------------- */
+const na=$('#natrack');na.innerHTML=[...P.filter(p=>p.isNew),...P.filter(p=>!p.isNew).slice(0,2)].map(card).join('');skel(na);watch(na);
+const naStep=d=>{const c=$('.card',na);na.scrollBy({left:d*(c?c.offsetWidth+26:300),behavior:RM?'auto':'smooth'})};
+$('#naprev').onclick=()=>naStep(-1);$('#nanext').onclick=()=>naStep(1);
+na.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){naStep(1);e.preventDefault()}if(e.key==='ArrowLeft'){naStep(-1);e.preventDefault()}});
+
+/* ---------------- menus ---------------- */
+const catCount=c=>P.filter(p=>p.cat===c).length;
+$('#mcats').innerHTML=CATS.slice(1).map(c=>`<li><a href="#collections" data-cat="${c}">${c}<span>${catCount(c)} pieces</span></a></li>`).join('')+`<li><a href="#collections" data-cat="All Jewellery">All Jewellery<span>${P.length} pieces</span></a></li>`;
+$('#mcols').innerHTML=COLS.map(c=>`<li><a href="#collections" data-cat="${c}">${c}</a></li>`).join('');
+$('#mmcats').innerHTML=CATS.map(c=>`<a href="#collections" data-cat="${c}">${c}</a>`).join('')+COLS.map(c=>`<a href="#collections" data-cat="${c}">${c} collection</a>`).join('');
+$('#fshop').innerHTML=CATS.map(c=>`<li><a href="#collections" data-cat="${c}">${c}</a></li>`).join('')+'<li><a href="#new-arrivals">New Arrivals</a></li>';
+document.addEventListener('click',e=>{const a=e.target.closest('[data-cat]');if(!a)return;e.preventDefault();closeMega();closeAll();setFilter(a.dataset.cat,true)});
+const megali=$('#megali'),megab=$('#megabtn');let mt;
+const openMega=()=>{clearTimeout(mt);megali.classList.add('open');nav.classList.add('mopen');megab.setAttribute('aria-expanded','true')};
+function closeMega(){megali.classList.remove('open');nav.classList.remove('mopen');megab.setAttribute('aria-expanded','false')}
+megali.addEventListener('mouseenter',openMega);megali.addEventListener('mouseleave',()=>{mt=setTimeout(closeMega,180)});
+megab.addEventListener('click',()=>megali.classList.contains('open')?closeMega():openMega());
+megali.addEventListener('focusout',e=>{if(!megali.contains(e.relatedTarget))closeMega()});
+$('#mcol>button').addEventListener('click',e=>{const li=$('#mcol');li.classList.toggle('open');e.currentTarget.setAttribute('aria-expanded',li.classList.contains('open'))});
+
+/* ---------------- overlay system ---------------- */
+const scrim=$('#scrim');let openId=null,lastFocus=null;
+function openPan(id){if(openId)closeAll(true);closeMega();const el=$('#'+id);if(!el)return;lastFocus=document.activeElement;openId=id;
+ toast.classList.remove('on');if(id==='cart')renderCart();if(id==='wish')renderWish();
+ el.classList.add('on');el.setAttribute('aria-hidden','false');scrim.classList.add('on');document.body.classList.add('lock');
+ setTimeout(()=>{const f=id==='search'?$('#sq'):$('button,a,input',el);f&&f.focus({preventScroll:true})},80)}
+function closeAll(keep){if(!openId)return;const el=$('#'+openId);el.classList.remove('on');el.setAttribute('aria-hidden','true');openId=null;if(!keep){scrim.classList.remove('on');document.body.classList.remove('lock');lastFocus&&lastFocus.focus&&lastFocus.focus({preventScroll:true})}}
+$('#hamb').onclick=()=>openPan('mmenu');
+scrim.onclick=()=>closeAll();
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(openId)closeAll();else closeMega()}
+ if(e.key==='Tab'&&openId){const f=$$('button:not([hidden]),a[href],input',$('#'+openId)).filter(x=>x.offsetParent);if(!f.length)return;const a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){z.focus();e.preventDefault()}else if(!e.shiftKey&&document.activeElement===z){a.focus();e.preventDefault()}}});
+document.addEventListener('click',e=>{const o=e.target.closest('[data-open]');if(o){e.preventDefault();openPan(o.dataset.open);return}
+ const c=e.target.closest('[data-close]');if(c){closeAll()}
+ const inf=e.target.closest('[data-info]');if(inf){showInfo(inf.dataset.info)}
+ const q=e.target.closest('[data-qv]');if(q){e.preventDefault();quick(q.dataset.qv)}
+ const w=e.target.closest('[data-wish]');if(w){e.preventDefault();toggleWish(w.dataset.wish)}});
+function showInfo(k){const d=INFO[k];if(!d)return;$('#infob').innerHTML=`<span class="kick">Maison Elara</span><h3 style="margin-top:12px">${d[0]}</h3>${d[1]}`;$('#info').setAttribute('aria-label',d[0].replace('&amp;','&'));openPan('info');$('#infob').scrollTop=0}
+
+/* ---------------- toast ---------------- */
+let tt;
+function say(p,msg,act){toast.innerHTML=`${p?`<img src="${src(p)}" alt="">`:''}<p>${msg}</p>${act?`<button data-open="${act[1]}">${act[0]}</button>`:''}`;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),3600)}
+
+/* ---------------- wishlist ---------------- */
+function toggleWish(id){const p=byId(id);const on=!wish.includes(id);wish=on?[...wish,id]:wish.filter(x=>x!==id);store.set('elara-wish',wish);
+ $$(`[data-wish="${id}"]`).forEach(b=>{b.setAttribute('aria-pressed',on);if(b.classList.contains('heart'))b.setAttribute('aria-label',(on?'Remove from':'Add to')+' wishlist');if(b.dataset.lbl)$('span',b)&&($('span',b).textContent=on?'Saved':'Save')});
+ counts(on?'w':null);if(openId==='wish')renderWish();say(p,on?`<b>${esc(p.name)}</b> saved to your wishlist`:`Removed from your wishlist`,on?['View','wish']:null)}
+function renderWish(){const b=$('#wishb');$('#wishn').textContent=wish.length?`(${wish.length})`:'';
+ if(!wish.length){b.innerHTML=emptyState('Nothing saved yet','Tap the heart on any piece to keep it here for later.');return}
+ b.innerHTML=wish.map(id=>{const p=byId(id);return `<div class="ci"><a href="#p-${p.id}" data-close class="sk"><img class="m" src="${src(p)}" alt="${esc(p.name)}"></a><div><h4><a href="#p-${p.id}" data-close>${esc(p.name)}</a></h4><p class="vr">${esc(p.metal)}</p><div class="row"><span class="price">${fmt(fromPrice(p))}</span><span style="display:flex;gap:16px"><button class="rm" data-wish="${p.id}">Remove</button><button class="rm" style="color:var(--ink)" data-mv="${p.id}">Move to bag</button></span></div></div></div>`}).join('');skel(b)}
+$('#wishb').addEventListener('click',e=>{const m=e.target.closest('[data-mv]');if(!m)return;const p=byId(m.dataset.mv);if(p.opts.some(o=>o.req)){closeAll();quick(p.id);return}add(p,defSel(p));wish=wish.filter(x=>x!==p.id);store.set('elara-wish',wish);counts();renderWish()});
+function emptyState(h,t){return `<div class="empty"><svg viewBox="0 0 120 110"><rect x="18" y="52" width="84" height="46" rx="2"/><path d="M18 52 30 26h60l12 26"/><path d="M30 26c4 10 56 10 60 0"/><circle cx="60" cy="38" r="9"/><path d="M55 29l5-6 5 6"/><path d="M48 75h24"/></svg><h4>${h}</h4><p>${t}</p><a class="btn" href="#collections" data-close>Explore the collection</a></div>`}
+
+/* ---------------- cart ---------------- */
+const key=(id,sel)=>id+'|'+sel.join(',');
+function add(p,sel,fromEl){const k=key(p.id,sel);const it=cart.find(i=>i.k===k);if(it)it.q=Math.min(9,it.q+1);else cart.push({k,id:p.id,sel,q:1});store.set('elara-cart',cart);counts('c');fly(fromEl);say(p,`<b>${esc(p.name)}</b> added to your bag`,['View bag','cart'])}
+function counts(b){const n=cart.reduce((s,i)=>s+i.q,0);const set=(el,v,bump)=>{el.textContent=v;el.classList.toggle('on',v>0);if(bump){el.classList.remove('bump');void el.offsetWidth;el.classList.add('bump')}};
+ set($('#ccnt'),n,b==='c');set($('#wcnt'),wish.length,b==='w');$('#mwc').textContent=wish.length?`(${wish.length})`:''}
+function selText(p,sel){return p.opts.map((o,i)=>sel[i]==null?'':(o.k==='Ring size'?'Size ':'')+label(o.v[sel[i]])).filter(Boolean).join(' · ')}
+function renderCart(checkout){const b=$('#cartb'),f=$('#cartf');const n=cart.reduce((s,i)=>s+i.q,0);$('#cartn').textContent=n?`(${n})`:'';
+ if(!cart.length){b.innerHTML=emptyState('Your bag is empty','Every heirloom starts somewhere. Discover a piece made to be kept.');f.hidden=true;return}
+ f.hidden=false;const tot=cart.reduce((s,i)=>s+priceOf(byId(i.id),i.sel)*i.q,0);
+ b.innerHTML=cart.map(i=>{const p=byId(i.id);return `<div class="ci"><a href="#p-${p.id}" data-close class="sk"><img class="m" src="${src(p)}" alt="${esc(p.name)}"></a><div><h4><a href="#p-${p.id}" data-close>${esc(p.name)}</a></h4><p class="vr">${esc(p.metal)}${selText(p,i.sel)?' · '+esc(selText(p,i.sel)):''}</p><div class="row"><div class="qty"><button data-q="-1" data-k="${i.k}" aria-label="Decrease quantity">${ico('minus','style="width:14px"')}</button><span>${i.q}</span><button data-q="1" data-k="${i.k}" aria-label="Increase quantity">${ico('plus','style="width:14px"')}</button></div><span class="price">${fmt(priceOf(p,i.sel)*i.q)}</span></div><button class="rm" data-rm="${i.k}">Remove</button></div></div>`}).join('');skel(b);
+ f.innerHTML=checkout?`<div class="sub"><span>Total</span><b>${fmt(tot)}</b></div><p class="note" style="align-items:flex-start">${ico('check','style="color:var(--gold)"')}<span>Your bag is saved on this device. Secure payment will be connected when the boutique launches; until then the concierge can complete your order on +91 80 4000 1200.</span></p><button class="btn line" id="backbag">Back to bag</button>`
+ :`<div class="sub"><span>Subtotal</span><b>${fmt(tot)}</b></div><p class="note">${ico('truck')}Complimentary insured shipping · taxes included</p><button class="btn" id="checkout">Proceed to checkout</button><button class="tl" data-close style="justify-self:center">Continue shopping</button>`}
+$('#cartb').addEventListener('click',e=>{const q=e.target.closest('[data-q]'),r=e.target.closest('[data-rm]');if(!q&&!r)return;const k=(q||r).dataset.k||r.dataset.rm;const it=cart.find(i=>i.k===k);if(!it)return;
+ if(q){it.q+=+q.dataset.q;if(it.q<1)cart=cart.filter(i=>i!==it);if(it.q>9)it.q=9}else cart=cart.filter(i=>i!==it);store.set('elara-cart',cart);counts();renderCart()});
+$('#cartf').addEventListener('click',e=>{if(e.target.closest('#checkout'))renderCart(true);if(e.target.closest('#backbag'))renderCart()});
+function fly(el){if(RM||!el)return;const im=el.closest('.qv,.pd-grid')?.querySelector('img.m');const bag=$('#bagbtn');if(!im||!bag)return;const a=im.getBoundingClientRect(),b=bag.getBoundingClientRect();
+ const c=im.cloneNode();Object.assign(c.style,{position:'fixed',left:a.left+'px',top:a.top+'px',width:a.width+'px',height:a.height+'px',objectFit:'cover',zIndex:95,pointerEvents:'none',opacity:1,transform:'none',transition:'none'});document.body.appendChild(c);
+ const dx=b.left+b.width/2-(a.left+a.width/2),dy=b.top+b.height/2-(a.top+a.height/2);
+ c.animate([{transform:'translate(0,0) scale(1)',opacity:1},{transform:`translate(${dx*.5}px,${dy*.6-60}px) scale(.35)`,opacity:.9},{transform:`translate(${dx}px,${dy}px) scale(.04)`,opacity:.2}],{duration:900,easing:'cubic-bezier(.5,0,.3,1)'}).onfinish=()=>c.remove()}
+
+/* ---------------- options UI (shared by quick view + PDP) ---------------- */
+function optsHTML(p,sel){return p.opts.map((o,i)=>`<div class="opt" data-oi="${i}"><div class="ol">${o.k}${o.guide?'<button data-info="size">Size guide</button>':`<span>${sel[i]!=null?label(o.v[sel[i]]):''}</span>`}</div><div class="sw" role="group" aria-label="${o.k}">${o.v.map((v,j)=>`<button data-o="${i}" data-v="${j}" aria-pressed="${sel[i]===j}">${label(v)}</button>`).join('')}</div></div>`).join('')}
+function bindBuy(root,p,sel,onChange){root.addEventListener('click',e=>{const b=e.target.closest('[data-o]');if(b){const i=+b.dataset.o;sel[i]=+b.dataset.v;$$(`[data-o="${i}"]`,root).forEach(x=>x.setAttribute('aria-pressed',x===b));const o=$(`.opt[data-oi="${i}"]`,root);o.classList.remove('err');$('.ol',o).firstChild.textContent=p.opts[i].k;const s=$('.ol>span',o);if(s)s.textContent=label(p.opts[i].v[sel[i]]);onChange&&onChange();return}
+ const ad=e.target.closest('[data-add]');if(ad){const miss=p.opts.findIndex((o,i)=>o.req&&sel[i]==null);if(miss>-1){const o=$(`.opt[data-oi="${miss}"]`,root);o.classList.remove('err');void o.offsetWidth;o.classList.add('err');$('.ol',o).firstChild.textContent=`Please select a ${p.opts[miss].k.toLowerCase()}`;return}
+  add(p,[...sel],ad);ad.classList.add('added');const t=$('span',ad);const was=t.textContent;t.textContent='Added to bag';setTimeout(()=>{ad.classList.remove('added');t.textContent=was},1900)}})}
+const buyBtn=`<button class="btn" data-add><span>Add to bag</span><svg class="ic ck"><use href="#i-check"/></svg></button>`;
+
+/* ---------------- quick view ---------------- */
+function quick(id){const p=byId(id);if(!p)return;const sel=defSel(p);const box=$('#qvb');
+ box.innerHTML=`<div class="sk"><img class="m" src="${src(p)}" alt="${esc(p.name)}"></div><div class="info"><span class="kick">${esc(p.col)}</span><h3 style="font-size:clamp(32px,3.4vw,44px);margin:12px 0 10px">${esc(p.name)}</h3><span class="price" id="qvp">${fmt(priceOf(p,sel))}</span><p class="pdesc">${esc(p.desc)}</p><div class="metal"><i style="background:${p.mc}"></i>${esc(p.metal)}</div>${optsHTML(p,sel)}<div class="actions">${buyBtn}<button class="wbtn" data-wish="${p.id}" aria-pressed="${wish.includes(p.id)}" aria-label="Save to wishlist">${ico('heart')}</button></div><a class="tl" href="#p-${p.id}" data-close>View full details ${ico('arrow','style="width:16px"')}</a></div>`;
+ const fresh=box.cloneNode(true);box.replaceWith(fresh);skel(fresh);bindBuy(fresh,p,sel,()=>{$('#qvp').textContent=fmt(priceOf(p,sel))});openPan('qv')}
+
+/* ---------------- product page ---------------- */
+function showProduct(p){closeAll();closeMega();document.body.classList.add('pd');const sel=defSel(p);const pdp=$('#pdp');const w=wish.includes(p.id);
+ const recs=[...P.filter(x=>x.cat===p.cat&&x.id!==p.id),...P.filter(x=>x.cat!==p.cat&&x.col===p.col),...P.filter(x=>x.cat!==p.cat&&x.col!==p.col)].slice(0,4);
+ pdp.innerHTML=`<div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="#home">Home</a><span>/</span><a href="#collections" data-cat="${p.cat}">${p.cat}</a><span>/</span><span style="color:var(--ink)">${esc(p.name)}</span></nav>
+ <div class="pd-grid"><div class="pgal"><div class="thumbs">${['a','b'].map((v,i)=>`<button class="sk" data-t="${v}" aria-pressed="${!i}" aria-label="View image ${i+1}"><img class="m" src="${src(p,v)}" alt=""></button>`).join('')}</div>
+ <div class="zoom sk" id="zoom"><img class="m" src="${src(p)}" alt="${esc(p.name)}, ${esc(p.metal)}" width="720" height="900"><span class="zhint">${matchMedia('(hover:hover)').matches?'Hover to zoom':'Tap to zoom'}</span></div></div>
+ <div class="pinfo"><span class="kick">${esc(p.col)}${p.isNew?' · New':''}</span><h1>${esc(p.name)}</h1><span class="price" id="pp">${fmt(priceOf(p,sel))}</span><p class="pdesc">${esc(p.desc)}</p>
+ <div class="metal"><i style="background:${p.mc}"></i>${esc(p.metal)}</div>${optsHTML(p,sel)}
+ <div class="actions">${buyBtn}<button class="wbtn" data-wish="${p.id}" aria-pressed="${w}" aria-label="Save to wishlist">${ico('heart')}</button></div>
+ <div class="assure"><p class="note" style="margin:0">${ico('truck')}Complimentary insured delivery in 2–5 days</p><p class="note" style="margin:0">${ico('gem')}Certified stones · hallmarked 18K gold</p></div>
+ <div class="acc open"><button aria-expanded="true">Details ${ico('plus','class="ic tg"')}</button><div class="msub"><div><ul>${p.spec.map(s=>`<li>${esc(s)}</li>`).join('')}</ul></div></div></div>
+ <div class="acc"><button aria-expanded="false">Materials &amp; care ${ico('plus','class="ic tg"')}</button><div class="msub"><div><p>Crafted in hallmarked, recycled ${esc(p.metal)}. Store separately in the pouch provided and bring it to the atelier yearly for a complimentary clean and claw check.</p></div></div></div>
+ <div class="acc"><button aria-expanded="false">Shipping &amp; returns ${ico('plus','class="ic tg"')}</button><div class="msub"><div><p>Fully insured delivery in our signature box. Unworn pieces may be returned within 15 days; every ring includes one complimentary resize.</p></div></div></div>
+ </div></div>
+ <section class="recs"><div class="chead" style="margin-bottom:0"><div><span class="kick">You may also love</span><h2 style="margin-top:12px">Recommended for you</h2></div><a class="tl" href="#collections" data-cat="${p.cat}">All ${p.cat.toLowerCase()} ${ico('arrow','style="width:16px"')}</a></div><div class="grid">${recs.map(card).join('')}</div></section></div><div style="height:clamp(80px,10vw,140px)"></div>`;
+ skel(pdp);watch(pdp);
+ const info=$('.pinfo',pdp);bindBuy(info,p,sel,()=>{$('#pp').textContent=fmt(priceOf(p,sel))});
+ $$('.acc>button',pdp).forEach(b=>b.onclick=()=>{const a=b.parentElement;a.classList.toggle('open');b.setAttribute('aria-expanded',a.classList.contains('open'))});
+ const z=$('#zoom'),zi=$('img.m',z);
+ const at=(x,y)=>{const r=z.getBoundingClientRect();zi.style.transformOrigin=`${(x-r.left)/r.width*100}% ${(y-r.top)/r.height*100}%`};
+ z.addEventListener('mouseenter',e=>{if(matchMedia('(hover:hover)').matches){z.classList.add('z');at(e.clientX,e.clientY)}});
+ z.addEventListener('mousemove',e=>at(e.clientX,e.clientY));z.addEventListener('mouseleave',()=>z.classList.remove('z'));
+ z.addEventListener('click',e=>{if(!matchMedia('(hover:hover)').matches){z.classList.toggle('z');at(e.clientX,e.clientY)}});
+ z.addEventListener('touchmove',e=>{if(z.classList.contains('z')){const t=e.touches[0];at(t.clientX,t.clientY);e.preventDefault()}},{passive:false});
+ $('.thumbs',pdp).addEventListener('click',e=>{const t=e.target.closest('[data-t]');if(!t)return;$$('[data-t]',pdp).forEach(x=>x.setAttribute('aria-pressed',x===t));zi.style.opacity=0;setTimeout(()=>{zi.src=src(p,t.dataset.t);zi.onload=()=>zi.style.opacity=1},250)});
+ document.title=p.name+' · Maison Elara';window.scrollTo({top:0,behavior:'auto'});onScroll()}
+
+/* ---------------- routing ---------------- */
+function route(){const h=decodeURIComponent(location.hash.slice(1));
+ if(h.startsWith('p-')){const p=byId(h.slice(2));if(p){showProduct(p);return}}
+ const wasPd=document.body.classList.contains('pd');document.body.classList.remove('pd');document.title='Maison Elara · Fine Jewellery';closeAll();
+ const t=h&&document.getElementById(h);if(t){requestAnimationFrame(()=>t.scrollIntoView({behavior:wasPd||RM?'auto':'smooth'}))}else if(wasPd)window.scrollTo(0,0);onScroll()}
+addEventListener('hashchange',route);
+
+/* ---------------- testimonials ---------------- */
+let ti=0,tTimer;const tst=$('#tstage');
+tst.innerHTML=REV.map((r,i)=>`<figure class="tslide${i?'':' on'}" style="margin:0" aria-hidden="${!!i}"><div class="stars" aria-label="5 out of 5 stars">${ico('star').repeat(5)}</div><blockquote>“${r[0]}”</blockquote><cite>${r[1]}<span>${r[2]}</span></cite></figure>`).join('');
+$('#tdots').innerHTML=REV.map((r,i)=>`<button aria-label="Review ${i+1}" aria-current="${!i}"></button>`).join('');
+function tgo(n){ti=(n+REV.length)%REV.length;$$('.tslide',tst).forEach((s,i)=>{s.classList.toggle('on',i===ti);s.setAttribute('aria-hidden',i!==ti)});$$('#tdots button').forEach((d,i)=>d.setAttribute('aria-current',i===ti));tauto()}
+function tauto(){clearInterval(tTimer);if(!RM)tTimer=setInterval(()=>tgo(ti+1),6500)}
+$('#tprev').onclick=()=>tgo(ti-1);$('#tnext').onclick=()=>tgo(ti+1);$('#tdots').onclick=e=>{const b=e.target.closest('button');if(b)tgo($$('#tdots button').indexOf(b))};
+$('#reviews').addEventListener('mouseenter',()=>clearInterval(tTimer));$('#reviews').addEventListener('mouseleave',tauto);tauto();
+
+/* ---------------- gallery ---------------- */
+const GA=['A solitaire ring on white marble','Gold hoops casting long shadows','A cuff and tennis bracelet in warm light','Scattered pearls on blush silk','An emerald ring against deep green','A link bracelet and dome ring in sunlight'];
+$('#gal').innerHTML=GA.map((a,i)=>`<a class="sk rv" style="--d:${i*.07}s" href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="${a} — view on Instagram"><img class="m" src="img/g${i+1}.webp" alt="${a}" loading="lazy" width="640" height="640"></a>`).join('');skel($('#gal'));
+
+/* ---------------- search ---------------- */
+const sq=$('#sq'),sres=$('#sres');
+$('#schips').innerHTML=['Rings','Pearl','Diamond','Rose gold','Bracelets','New'].map(c=>`<button class="chip" data-s="${c}">${c}</button>`).join('');
+$('#schips').onclick=e=>{const c=e.target.closest('[data-s]');if(c){sq.value=c.dataset.s;doSearch()}};
+function doSearch(){const q=sq.value.trim().toLowerCase();const list=q?P.filter(p=>[p.name,p.cat,p.col,p.metal,p.short,p.desc,p.isNew?'new':''].join(' ').toLowerCase().includes(q)):P.slice(0,4);
+ sres.innerHTML=(q&&!list.length)?`<p class="lead" style="grid-column:1/-1">No pieces match “${esc(sq.value)}”. Try rings, pearl or gold.</p>`:`${q?'':'<p class="kick" style="grid-column:1/-1;margin:0">Most loved</p>'}`+list.map((p,i)=>`<a href="#p-${p.id}" data-close style="animation-delay:${i*.05}s"><div class="sk"><img class="m" src="${src(p)}" alt="" loading="lazy"></div><h4>${esc(p.name)}</h4><span class="price" style="color:var(--muted)">${fmt(fromPrice(p))}</span></a>`).join('');skel(sres)}
+sq.addEventListener('input',doSearch);$('#search').addEventListener('submit',e=>e.preventDefault());doSearch();
+
+/* ---------------- newsletter ---------------- */
+$('#nform').addEventListener('submit',e=>{e.preventDefault();const v=$('#nemail').value.trim(),m=$('#nmsg');
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)){m.textContent='Please enter a valid email address.';m.className='nmsg bad';return}
+ m.className='nmsg';m.textContent='Thank you. Your address is noted; the letter begins when the boutique launches.';$('#nemail').value=''});
+
+/* ---------------- scroll: nav state + parallax ---------------- */
+let ticking=false;
+function onScroll(){const y=scrollY;nav.classList.toggle('solid',y>40||document.body.classList.contains('pd'));
+ if(!RM)$$('[data-px]').forEach(el=>{const r=el.parentElement.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;el.style.transform=`translate3d(0,${(-r.top)*parseFloat(el.dataset.px)}px,0)`});ticking=false}
+addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(onScroll)}},{passive:true});
+
+/* ---------------- cursor ---------------- */
+const cur=$('#cur');
+if(matchMedia('(pointer:fine)').matches&&!RM){let x=-100,y=-100,cx=x,cy=y;cur.classList.add('live');
+ addEventListener('mousemove',e=>{x=e.clientX;y=e.clientY;const t=e.target;cur.classList.toggle('big',!!t.closest('[data-cursor=view]'));cur.classList.toggle('hov',!t.closest('[data-cursor=view]')&&!!t.closest('a,button,input'))},{passive:true});
+ document.addEventListener('mouseleave',()=>cur.style.opacity=0);document.addEventListener('mouseenter',()=>cur.style.opacity=1);
+ (function loop(){cx+=(x-cx)*.2;cy+=(y-cy)*.2;cur.style.transform=`translate(${cx}px,${cy}px) translate(-50%,-50%)`;requestAnimationFrame(loop)})()}
+
+/* ---------------- boot ---------------- */
+renderFilters();renderGrid();counts();skel(document);watch(document);route();
+const t0=performance.now(),hero=$('.hbg img'),lbar=$('#lbar');let pr=0;const pi=setInterval(()=>{pr=Math.min(.9,pr+.12);lbar.style.setProperty('--p',pr)},120);
+function boot(){clearInterval(pi);lbar.style.setProperty('--p',1);setTimeout(()=>{$('#loader').classList.add('done');document.body.classList.add('ready')},Math.max(250,1300-(performance.now()-t0)))}
+if(hero.complete)boot();else{hero.addEventListener('load',boot,{once:true});hero.addEventListener('error',boot,{once:true});setTimeout(boot,3500)}
+}
+</script>
+</body>
+</html>
