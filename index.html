@@ -554,11 +554,66 @@ footer .kick{color:var(--goldl)}
 .eq{display:flex;align-items:flex-end;gap:3px;height:16px}.eq i{width:2px;height:4px;background:var(--goldl);border-radius:1px;transition:height .3s}
 .music.on .eq i{animation:eq 1s ease-in-out infinite}.music.on .eq i:nth-child(2){animation-delay:.2s}.music.on .eq i:nth-child(3){animation-delay:.4s}.music.on .eq i:nth-child(4){animation-delay:.1s}
 @keyframes eq{0%,100%{height:4px}50%{height:16px}}@keyframes mIn{from{opacity:0;transform:translateY(20px)}}
+.music .mute{width:18px;height:18px;margin-left:4px}.music .mw{display:none}.music.on .mw{display:inline}.music.on .mx{display:none}
 .music small{display:block;font:italic 400 13px/1.2 var(--serif);letter-spacing:0;text-transform:none;color:var(--goldl);margin-top:3px}
 @media(max-width:600px){.music{left:12px;bottom:12px;padding:0 14px 0 12px}.music small{display:none}}
 </style>
-<button class="music" id="music" aria-pressed="false" hidden><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span><span class="ml">Play music</span><small>Ekadantaya Vakratundaya</small></span></button>
+<button class="music" id="music" aria-pressed="false" hidden><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span><span class="ml">Music off · tap to play</span><small>Ekadantaya Vakratundaya</small></span><svg class="ic mute" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="mx" d="m16 9 5 6m0-6-5 6"/><path class="mw" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg></button>
 <audio id="bgm" src="audio/ekadantaya-vakratundaya.mp3" loop preload="metadata"></audio>
+
+<!-- ============ VOICE COMMAND + COUPON ============ -->
+<style>
+.vbtn{position:fixed;right:20px;bottom:20px;z-index:44;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:#fff;color:var(--gold);box-shadow:0 14px 34px -12px rgba(6,30,20,.45),inset 0 0 0 1.5px var(--goldl);transition:transform .4s var(--out);animation:mIn 1s 1.9s var(--out) both}
+.vbtn:hover{transform:translateY(-3px) scale(1.05)}.vbtn:active{transform:scale(.94)}
+.vbtn svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round}
+.vbtn::before,.vbtn::after{content:"";position:absolute;inset:0;border-radius:50%;border:1.5px solid var(--goldl);opacity:0}
+.vbtn.on{background:linear-gradient(135deg,#E9CF8E,#B8913F);color:#fff}
+.vbtn.on::before{animation:ring 1.8s ease-out infinite}.vbtn.on::after{animation:ring 1.8s .9s ease-out infinite}
+@keyframes ring{0%{opacity:.8;transform:scale(1)}100%{opacity:0;transform:scale(1.9)}}
+.vtip{position:fixed;right:20px;bottom:90px;z-index:44;max-width:min(280px,calc(100% - 40px));padding:12px 16px;background:#fff;color:var(--ink);border:1px solid var(--goldl);box-shadow:0 18px 40px -18px rgba(6,30,20,.4);font-size:13.5px;line-height:1.4;opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity .5s,transform .6s var(--out)}
+.vtip.on{opacity:1;transform:none}.vtip b{display:block;font:italic 500 19px/1.2 var(--serif);color:var(--gold);margin:2px 0}
+.vtip::after{content:"";position:absolute;right:24px;bottom:-6px;width:10px;height:10px;background:#fff;border-right:1px solid var(--goldl);border-bottom:1px solid var(--goldl);transform:rotate(45deg)}
+.vtip .heard{display:block;margin-top:6px;color:var(--muted);font-style:italic;min-height:1.2em}
+@media(max-width:600px){.vbtn{right:12px;bottom:12px;width:50px;height:50px}.vtip{right:12px;bottom:74px}}
+#coupon{background:transparent;overflow:visible}
+.cpn{position:relative;background:#fff;color:#2b2213;text-align:center;padding:46px clamp(22px,6vw,56px) 34px;border-radius:6px;box-shadow:0 40px 80px -30px rgba(0,0,0,.55)}
+.cpn::before{content:"";position:absolute;inset:8px;border:1.5px solid transparent;border-radius:3px;background:linear-gradient(135deg,#F3DFA6,#B8913F 30%,#F7E7B8 50%,#A8812C 72%,#E9CF8E) border-box;-webkit-mask:linear-gradient(#000 0 0) padding-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.cpn .orn{display:block;width:74px;height:74px;margin:0 auto 6px;fill:none;stroke:url(#gfoil);stroke-width:1.3;animation:spin 18s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.cpn .kick{color:#A8812C}
+.cpn h3{font:italic 500 clamp(30px,5vw,42px)/1.1 var(--serif);margin:10px 0 6px;background:linear-gradient(100deg,#A8812C,#E9CF8E 40%,#B8913F 60%,#F3DFA6);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% 100%;animation:sheen 3s linear infinite}
+@keyframes sheen{to{background-position:-200% 0}}
+.cpn .off{font:500 clamp(70px,14vw,112px)/.9 var(--serif);margin:16px 0 4px;background:linear-gradient(180deg,#F3DFA6,#B8913F 55%,#8C6A22);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:-.02em}
+.cpn .off small{font-size:.32em;letter-spacing:.2em;margin-left:8px;vertical-align:middle}
+.cpn p{color:#6c5e45;margin:0 auto;max-width:34ch;font-size:15px}
+.cut{position:relative;margin:26px calc(-1*clamp(22px,6vw,56px)) 24px;border-top:1.5px dashed #D8C28C}
+.cut::before,.cut::after{content:"";position:absolute;top:-14px;width:28px;height:28px;border-radius:50%;background:rgba(6,26,17,.9)}
+.cut::before{left:-14px}.cut::after{right:-14px}
+.code{display:flex;align-items:center;justify-content:center;gap:0;margin:0 auto 18px;max-width:320px;border:1.5px dashed #C9A85E}
+.code span{flex:1;font:500 24px/1 var(--sans);letter-spacing:.28em;padding:16px 10px;color:#8C6A22}
+.code button{align-self:stretch;padding:0 18px;background:linear-gradient(135deg,#E9CF8E,#B8913F);color:#fff;font-size:12px;letter-spacing:.16em;text-transform:uppercase}
+.cpn .btn{background:linear-gradient(135deg,#C9A45A,#A8812C);color:#fff;width:100%;max-width:320px}
+.cpn .btn::before{background:#2b2213}
+.cpn .tc{font-size:12px;color:#9a8a6b;margin-top:14px}
+.petal{position:fixed;z-index:80;pointer-events:none;width:10px;height:14px;border-radius:60% 0 60% 0}
+.cdisc{display:flex;justify-content:space-between;color:var(--gold);font-size:14px}
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gfoil" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F3DFA6"/><stop offset=".45" stop-color="#B8913F"/><stop offset="1" stop-color="#E9CF8E"/></linearGradient></defs></svg>
+<button class="vbtn" id="vbtn" aria-pressed="false" aria-label="Voice command: say Ganpati Bappa Morya"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg></button>
+<div class="vtip" id="vtip" role="status" aria-live="polite"><span id="vmsg">Tap the mic and say</span><b>“Ganpati Bappa Morya”</b><span>to unlock a festive surprise.</span><span class="heard" id="vheard"></span></div>
+<div class="pan modal sm" id="coupon" role="dialog" aria-modal="true" aria-label="Your 10% coupon" aria-hidden="true"><button class="ib xb" data-close aria-label="Close coupon" style="background:#fff;color:#8C6A22;top:20px;right:20px"><svg class="ic"><use href="#i-x"/></svg></button>
+ <div class="cpn">
+  <svg class="orn" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="10"/><circle cx="40" cy="40" r="34"/><g id="pet"><path d="M40 6c6 8 6 16 0 22-6-6-6-14 0-22Z"/></g><use href="#pet" transform="rotate(45 40 40)"/><use href="#pet" transform="rotate(90 40 40)"/><use href="#pet" transform="rotate(135 40 40)"/><use href="#pet" transform="rotate(180 40 40)"/><use href="#pet" transform="rotate(225 40 40)"/><use href="#pet" transform="rotate(270 40 40)"/><use href="#pet" transform="rotate(315 40 40)"/></svg>
+  <span class="kick">A blessing from Maison Elara</span>
+  <h3>Ganpati Bappa Morya!</h3>
+  <div class="off">10%<small>OFF</small></div>
+  <p>On any piece in the collection, with our wishes for new beginnings.</p>
+  <div class="cut"></div>
+  <div class="code"><span id="ccode">BAPPA10</span><button id="ccopy">Copy</button></div>
+  <button class="btn" id="capply">Apply to my bag</button>
+  <p class="tc">One use per order · valid on full-price pieces</p>
+ </div>
+</div>
 
 <!-- ============ CURSOR ============ -->
 <style>
@@ -665,6 +720,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const nav=$('#nav'),toast=$('#toast');
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const store={get(k,d){try{const v=JSON.parse(localStorage.getItem(k));return Array.isArray(v)?v:d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let couponOn=false;try{couponOn=localStorage.getItem('elara-coupon')==='1'}catch(e){}
 let cart=store.get('elara-cart',[]).filter(i=>byId(i.id)),wish=store.get('elara-wish',[]).filter(byId);
 const ico=(n,st='')=>`<svg class="ic" ${st}><use href="#i-${n}"/></svg>`;
 function skel(root){$$('.sk',root).forEach(w=>{const im=$('img.m',w)||$('img',w);if(!im)return;const done=()=>w.classList.add('ok');if(im.complete&&im.naturalWidth)done();else{im.addEventListener('load',done,{once:true});im.addEventListener('error',done,{once:true})}})}
@@ -754,10 +810,10 @@ function counts(b){const n=cart.reduce((s,i)=>s+i.q,0);const set=(el,v,bump)=>{e
 function selText(p,sel){return p.opts.map((o,i)=>sel[i]==null?'':(o.k==='Ring size'?'Size ':'')+label(o.v[sel[i]])).filter(Boolean).join(' · ')}
 function renderCart(checkout){const b=$('#cartb'),f=$('#cartf');const n=cart.reduce((s,i)=>s+i.q,0);$('#cartn').textContent=n?`(${n})`:'';
  if(!cart.length){b.innerHTML=emptyState('Your bag is empty','Every heirloom starts somewhere. Discover a piece made to be kept.');f.hidden=true;return}
- f.hidden=false;const tot=cart.reduce((s,i)=>s+priceOf(byId(i.id),i.sel)*i.q,0);
+ f.hidden=false;const sub0=cart.reduce((s,i)=>s+priceOf(byId(i.id),i.sel)*i.q,0);const disc=couponOn?Math.round(sub0*.1):0;const tot=sub0-disc;const dl=disc?`<div class="cdisc"><span>Coupon BAPPA10 · 10% off</span><span>−${fmt(disc)}</span></div>`:'';
  b.innerHTML=cart.map(i=>{const p=byId(i.id);return `<div class="ci"><a href="#p-${p.id}" data-close class="sk"><img class="m" src="${src(p)}" alt="${esc(p.name)}"></a><div><h4><a href="#p-${p.id}" data-close>${esc(p.name)}</a></h4><p class="vr">${esc(p.metal)}${selText(p,i.sel)?' · '+esc(selText(p,i.sel)):''}</p><div class="row"><div class="qty"><button data-q="-1" data-k="${i.k}" aria-label="Decrease quantity">${ico('minus','style="width:14px"')}</button><span>${i.q}</span><button data-q="1" data-k="${i.k}" aria-label="Increase quantity">${ico('plus','style="width:14px"')}</button></div><span class="price">${fmt(priceOf(p,i.sel)*i.q)}</span></div><button class="rm" data-rm="${i.k}">Remove</button></div></div>`}).join('');skel(b);
- f.innerHTML=checkout?`<div class="sub"><span>Total</span><b>${fmt(tot)}</b></div><p class="note" style="align-items:flex-start">${ico('check','style="color:var(--gold)"')}<span>Your bag is saved on this device. Secure payment will be connected when the boutique launches; until then the concierge can complete your order on +91 80 4000 1200.</span></p><button class="btn line" id="backbag">Back to bag</button>`
- :`<div class="sub"><span>Subtotal</span><b>${fmt(tot)}</b></div><p class="note">${ico('truck')}Complimentary insured shipping · taxes included</p><button class="btn" id="checkout">Proceed to checkout</button><button class="tl" data-close style="justify-self:center">Continue shopping</button>`}
+ f.innerHTML=checkout?dl+`<div class="sub"><span>Total</span><b>${fmt(tot)}</b></div><p class="note" style="align-items:flex-start">${ico('check','style="color:var(--gold)"')}<span>Your bag is saved on this device. Secure payment will be connected when the boutique launches; until then the concierge can complete your order on +91 80 4000 1200.</span></p><button class="btn line" id="backbag">Back to bag</button>`
+ :dl+`<div class="sub"><span>${disc?'Total':'Subtotal'}</span><b>${fmt(tot)}</b></div><p class="note">${ico('truck')}Complimentary insured shipping · taxes included</p><button class="btn" id="checkout">Proceed to checkout</button><button class="tl" data-close style="justify-self:center">Continue shopping</button>`}
 $('#cartb').addEventListener('click',e=>{const q=e.target.closest('[data-q]'),r=e.target.closest('[data-rm]');if(!q&&!r)return;const k=(q||r).dataset.k||r.dataset.rm;const it=cart.find(i=>i.k===k);if(!it)return;
  if(q){it.q+=+q.dataset.q;if(it.q<1)cart=cart.filter(i=>i!==it);if(it.q>9)it.q=9}else cart=cart.filter(i=>i!==it);store.set('elara-cart',cart);counts();renderCart()});
 $('#cartf').addEventListener('click',e=>{if(e.target.closest('#checkout'))renderCart(true);if(e.target.closest('#backbag'))renderCart()});
@@ -868,10 +924,44 @@ if(matchMedia('(pointer:fine)').matches&&!RM){document.addEventListener('mousemo
  document.addEventListener('mouseout',e=>{const ph=e.target.closest&&e.target.closest('.card .ph');if(ph&&!ph.contains(e.relatedTarget)){ph.style.setProperty('--rx','0deg');ph.style.setProperty('--ry','0deg')}})}
 
 /* ---------------- background music ---------------- */
-const bgm=$('#bgm'),mb=$('#music');let fadeT;
+// Starts on the visitor's first tap anywhere (browsers block sound before that) unless they turned it off;
+// the button at the bottom turns it on and off, and the choice is remembered.
+const bgm=$('#bgm'),mb=$('#music');let fadeT,musicOff=false;try{musicOff=localStorage.getItem('elara-music')==='off'}catch(e){}
 const showMb=()=>{mb.hidden=false};bgm.addEventListener('loadedmetadata',showMb);if(bgm.readyState>=1)showMb();
 function fadeTo(v,done){clearInterval(fadeT);fadeT=setInterval(()=>{const d=v-bgm.volume;if(Math.abs(d)<.04){bgm.volume=v;clearInterval(fadeT);done&&done()}else bgm.volume=Math.min(1,Math.max(0,bgm.volume+Math.sign(d)*.04))},70)}
-mb.addEventListener('click',()=>{if(bgm.paused){bgm.volume=0;bgm.play().then(()=>{mb.classList.add('on');mb.setAttribute('aria-pressed','true');$('.ml',mb).textContent='Pause music';fadeTo(.5)}).catch(()=>{})}else{mb.classList.remove('on');mb.setAttribute('aria-pressed','false');$('.ml',mb).textContent='Play music';fadeTo(0,()=>bgm.pause())}});
+function musicUI(on){mb.classList.toggle('on',on);mb.setAttribute('aria-pressed',on);$('.ml',mb).textContent=on?'Music on · tap to turn off':'Music off · tap to play';mb.setAttribute('aria-label',on?'Turn background music off':'Play background music')}
+function playMusic(){bgm.volume=0;const p=bgm.play();if(p)p.then(()=>{musicUI(true);fadeTo(.45)}).catch(()=>{})}
+function stopMusic(){musicUI(false);fadeTo(0,()=>bgm.pause())}
+mb.addEventListener('click',e=>{e.stopPropagation();if(bgm.paused||mb.getAttribute('aria-pressed')!=='true'){musicOff=false;try{localStorage.removeItem('elara-music')}catch(x){}playMusic()}else{musicOff=true;try{localStorage.setItem('elara-music','off')}catch(x){}stopMusic()}});
+const firstTap=()=>{document.removeEventListener('click',firstTap,true);if(!musicOff&&bgm.paused)playMusic()};document.addEventListener('click',firstTap,true);
+
+/* ---------------- voice command: "Ganpati Bappa Morya" → coupon ---------------- */
+const vb=$('#vbtn'),vtip=$('#vtip'),vheard=$('#vheard'),vmsg=$('#vmsg');let dict=null,rec=null,listening=false,tipT;
+try{if(window.claude&&window.claude.use)window.claude.use('dictation').then(d=>{dict=d}).catch(()=>{})}catch(e){}
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+const norm=t=>t.toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g,'').replace(/[^a-zऀ-ॿ ]/g,' ');
+function matches(t){t=norm(t);const a=/(ganpati|ganapati|ganpathi|ganapathi|gunpati|गणपति|गणपती)/.test(t),b=/(bappa|bapa|papa|बप्पा|बाप्पा)/.test(t),c=/(morya|moriya|maurya|moraya|mourya|more ya|मोरया|मोर्या)/.test(t);return (a&&b)||(b&&c)||(a&&c)}
+function tip(on,ms){clearTimeout(tipT);vtip.classList.toggle('on',on);if(on&&ms)tipT=setTimeout(()=>{if(!listening)vtip.classList.remove('on')},ms)}
+function heard(t,final){vheard.textContent=t?`“${t}”`:'';if(t&&matches(t)){stopListen();reward()}else if(final&&t){vmsg.textContent='Almost! Try again, say';}}
+function setListening(on){listening=on;if(!bgm.paused)fadeTo(on?.06:.45);vb.classList.toggle('on',on);vb.setAttribute('aria-pressed',on);vmsg.textContent=on?'Listening… say':'Tap the mic and say';if(on)tip(true);else tip(true,4000)}
+function stopListen(){try{dict&&dict.stop()}catch(e){}try{rec&&rec.stop()}catch(e){}setListening(false)}
+vb.addEventListener('click',()=>{if(listening){stopListen();return}vheard.textContent='';
+ if(dict){let buf='';dict.onPartial&&dict.onPartial(({text})=>heard(buf+' '+text));dict.onFinal&&dict.onFinal(({text})=>{buf+=' '+text;heard(buf.trim(),true)});dict.onState&&dict.onState(({state})=>{if(state==='idle'&&listening)setListening(false)});
+  const p=dict.start();setListening(true);p&&p.catch&&p.catch(err=>{setListening(false);vmsg.textContent=String(err&&err.message||err).includes('not_granted')?'Microphone access was declined. You can still say':'Voice isn’t available here. Try on the live site and say'});return}
+ if(SR){rec=new SR();rec.lang='en-IN';rec.continuous=true;rec.interimResults=true;rec.maxAlternatives=3;
+  rec.onresult=e=>{let t='';for(let i=0;i<e.results.length;i++){const r=e.results[i];for(let j=0;j<r.length;j++)if(matches(r[j].transcript)){heard(r[j].transcript);return}t+=r[0].transcript+' '}heard(t.trim(),e.results[e.results.length-1].isFinal)};
+  rec.onerror=e=>{setListening(false);if(e.error==='not-allowed'||e.error==='service-not-allowed')vmsg.textContent='Please allow the microphone, then tap the mic and say'};
+  rec.onend=()=>{if(listening)setListening(false)};
+  try{rec.start();setListening(true)}catch(e){setListening(false)}return}
+ vmsg.textContent='Voice commands work in Chrome, Edge or Safari. There, tap the mic and say';tip(true,6000)});
+setTimeout(()=>tip(true,7000),3200);
+
+function reward(){openPan('coupon');burst()}
+function burst(){if(RM)return;const cols=['#E9CF8E','#B8913F','#F7E7B8','#ffffff','#C9A45A','#FFF4D6'];for(let i=0;i<70;i++){const p=document.createElement('i');p.className='petal';p.style.background=cols[i%cols.length];p.style.left=innerWidth/2+'px';p.style.top=innerHeight/2+'px';p.style.boxShadow=i%6===3?'0 0 0 1px #E9CF8E':'none';document.body.appendChild(p);
+ const ang=Math.random()*Math.PI*2,dist=180+Math.random()*Math.min(innerWidth,700)*.55,dx=Math.cos(ang)*dist,dy=Math.sin(ang)*dist*.7-120,rot=Math.random()*720-360;
+ p.animate([{transform:'translate(-50%,-50%) scale(.3) rotate(0)',opacity:1},{transform:`translate(${dx}px,${dy}px) scale(1) rotate(${rot/2}deg)`,opacity:1,offset:.45},{transform:`translate(${dx*1.1}px,${dy+innerHeight*.55}px) scale(.9) rotate(${rot}deg)`,opacity:0}],{duration:2400+Math.random()*1400,easing:'cubic-bezier(.2,.7,.3,1)'}).onfinish=()=>p.remove()}}
+$('#ccopy').addEventListener('click',()=>{const b=$('#ccopy');const done=()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1800)};try{navigator.clipboard.writeText('BAPPA10').then(done,done)}catch(e){done()}});
+$('#capply').addEventListener('click',()=>{couponOn=true;try{localStorage.setItem('elara-coupon','1')}catch(e){}closeAll();setTimeout(()=>{openPan('cart')},350)});
 
 /* ---------------- boot ---------------- */
 renderFilters();renderGrid();counts();skel(document);watch(document);route();
